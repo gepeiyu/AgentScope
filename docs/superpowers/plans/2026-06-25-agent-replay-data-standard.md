@@ -2111,7 +2111,7 @@ git commit -m "docs(data-standard): add human-readable spec with five-layer mode
 - Consumes: 所有已产出文件
 - Produces: 仓库根 README，含项目简介、当前 change 状态、如何运行校验。对应 tasks.md 8.1。
 
-- [ ] **Step 1: 创建 `README.md`**
+- [x] **Step 1: 创建 `README.md`**
 
 ```markdown
 # Agent Replay
@@ -2189,26 +2189,26 @@ if (errors.length === 0) {
 MIT
 ```
 
-- [ ] **Step 2: 运行全部测试确认无回归**
+- [x] **Step 2: 运行全部测试确认无回归**
 
 Run: `npm test`
 Expected: 全部通过
 
-- [ ] **Step 3: 验证 openspec change 结构有效**
+- [x] **Step 3: 验证 openspec change 结构有效**
 
 Run: `npx openspec validate agent-replay-data-standard`
 Expected: 通过（无错误输出，exit code 0）
 
 > 如果 `openspec` 命令不可用，改用 `npx @fission-ai/openspec validate agent-replay-data-standard`。此步骤对应 tasks.md 8.2。
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add README.md
 git commit -m "docs(data-standard): add project README with status and validation instructions"
 ```
 
-- [ ] **Step 5: 最终提交（对应 tasks.md 8.3 的收尾 commit，如尚未包含）**
+- [x] **Step 5: 最终提交（对应 tasks.md 8.3 的收尾 commit，如尚未包含）**
 
 确认所有产物已提交：
 

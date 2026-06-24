@@ -26,12 +26,12 @@
 
 ## 当前状态
 
-- Current task: Task 13（README 与项目收尾）
-- Stage: pending dispatch
+- Current task: 无（全部 13 个 task 已完成）
+- Stage: ready for final whole-branch review
 - Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
-- Commits: （待派发）
+- Commits: 全部已提交
 - RED/GREEN evidence: N/A（tdd_mode: direct）
-- 已通过审查阶段: 无
+- 已通过审查阶段: 无（待最终 whole-branch review）
 - 未解决反馈: 无
 
 ## 完成的 Task
@@ -48,3 +48,8 @@
 - Task 10（样例校验测试）: complete (commit 4186b50, 4/4 通过 + 全套件 26/26 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 11（负面用例测试）: complete (commit 09af0e1, 2/2 通过 + 全套件 28/28 + tsc clean, 11 fixtures 错误码全部匹配, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 12（人类可读规范文档）: complete (commit 4395f1a, docs/data-standard.md 130 行 12 节, review_mode=standard 无 per-task review，协调者定向验证通过)
+- Task 13（README 与项目收尾）: complete (commit 15af839, README.md 创建 + npm test 28/28 绿 + working tree clean; openspec CLI 不可用为非阻塞 concern, review_mode=standard 无 per-task review，协调者定向验证通过)
+
+## 全部 13 task 完成
+
+等待最终 whole-branch review（review_mode=standard）。
