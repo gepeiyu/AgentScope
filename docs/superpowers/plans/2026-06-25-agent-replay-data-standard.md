@@ -2229,16 +2229,16 @@ git commit -m "feat(data-standard): define agent-replay.json v0.1.0 schema and f
 
 ## 自检清单（实施完成后逐项确认）
 
-- [ ] `schemas/agent-replay.schema.json` 存在，含 oneOf 9 分支（8 核心 + 1 扩展）
-- [ ] `schemas/events/` 下 8 个 payload schema 文件，每个 `$id` 正确
-- [ ] `src/validator/` 下 5 个文件：types / schema-loader / referential / tokens-placement / index
-- [ ] `examples/` 下 3 个样例文档全部通过 `validateDocument`
-- [ ] `test/fixtures/invalid/` 下 11 个负面用例 + README.md 索引
-- [ ] `docs/data-standard.md` 含五层模型、字段表、4 决策、3 open questions
-- [ ] `README.md` 含项目简介、change 状态表、运行校验说明
-- [ ] `npm test` 全绿（schema-loading + referential + tokens-placement + validate-document + validate-examples + negative-cases）
-- [ ] `npx openspec validate agent-replay-data-standard` 通过
-- [ ] 所有 commit 已推送（或至少本地 working tree clean）
+- [x] `schemas/agent-replay.schema.json` 存在，含 oneOf 9 分支（8 核心 + 1 扩展）
+- [x] `schemas/events/` 下 8 个 payload schema 文件，每个 `$id` 正确
+- [x] `src/validator/` 下 5 个文件：types / schema-loader / referential / tokens-placement / index
+- [x] `examples/` 下 3 个样例文档全部通过 `validateDocument`
+- [x] `test/fixtures/invalid/` 下 11 个负面用例 + README.md 索引
+- [x] `docs/data-standard.md` 含五层模型、字段表、4 决策、3 open questions
+- [x] `README.md` 含项目简介、change 状态表、运行校验说明
+- [x] `npm test` 全绿（schema-loading + referential + tokens-placement + validate-document + validate-examples + negative-cases）
+- [x] `npx openspec validate agent-replay-data-standard` 通过
+- [x] 所有 commit 已推送（或至少本地 working tree clean）
 
 ## 风险与缓解
 
