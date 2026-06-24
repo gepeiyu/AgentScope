@@ -246,7 +246,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 - Consumes: 无
 - Produces: 8 个 payload schema 文件，每个注册 `$id` 供顶层 schema `$ref` 解析。字段定义严格对应 `specs/replay-event-types/spec.md` 的 "Core payload schemas" requirement。
 
-- [ ] **Step 1: 创建 `schemas/events/read_file.schema.json`**
+- [x] **Step 1: 创建 `schemas/events/read_file.schema.json`**
 
 ```json
 {
@@ -263,7 +263,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 2: 创建 `schemas/events/edit_file.schema.json`**
+- [x] **Step 2: 创建 `schemas/events/edit_file.schema.json`**
 
 ```json
 {
@@ -282,7 +282,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 3: 创建 `schemas/events/search_code.schema.json`**
+- [x] **Step 3: 创建 `schemas/events/search_code.schema.json`**
 
 ```json
 {
@@ -300,7 +300,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 4: 创建 `schemas/events/run_test.schema.json`**
+- [x] **Step 4: 创建 `schemas/events/run_test.schema.json`**
 
 ```json
 {
@@ -318,7 +318,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 5: 创建 `schemas/events/open_browser.schema.json`**
+- [x] **Step 5: 创建 `schemas/events/open_browser.schema.json`**
 
 ```json
 {
@@ -335,7 +335,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 6: 创建 `schemas/events/call_api.schema.json`**
+- [x] **Step 6: 创建 `schemas/events/call_api.schema.json`**
 
 ```json
 {
@@ -354,7 +354,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 7: 创建 `schemas/events/llm_call.schema.json`**
+- [x] **Step 7: 创建 `schemas/events/llm_call.schema.json`**
 
 ```json
 {
@@ -370,7 +370,7 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 8: 创建 `schemas/events/decision.schema.json`**
+- [x] **Step 8: 创建 `schemas/events/decision.schema.json`**
 
 ```json
 {
@@ -388,12 +388,12 @@ git commit -m "feat(data-standard): scaffold project with ajv, tsx, and Validati
 }
 ```
 
-- [ ] **Step 9: 验证所有 8 个文件是合法 JSON**
+- [x] **Step 9: 验证所有 8 个文件是合法 JSON**
 
 Run: `node -e "for (const t of ['read_file','edit_file','search_code','run_test','open_browser','call_api','llm_call','decision']) { JSON.parse(require('fs').readFileSync('schemas/events/'+t+'.schema.json','utf8')); console.log(t+' OK'); }"`
 Expected: 8 行 `<type> OK`，无错误
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add schemas/events/
