@@ -921,7 +921,7 @@ git commit -m "feat(data-standard): add schema loader with ajv + payload $ref re
   6. action.decision_id 可解析到 decisions[].id（若存在）
   7. parent_event_id 链无环（A→B→A 或 A→B→C→A）
 
-- [ ] **Step 1: 写失败测试 `test/referential.test.ts`**
+- [x] **Step 1: 写失败测试 `test/referential.test.ts`**
 
 ```typescript
 import { test } from 'node:test';
@@ -1029,12 +1029,12 @@ test('valid parent chain a->b (no cycle) passes', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试验证失败**
+- [x] **Step 2: 运行测试验证失败**
 
 Run: `node --test --import tsx test/referential.test.ts`
 Expected: FAIL —— 模块不存在
 
-- [ ] **Step 3: 实现 `src/validator/referential.ts`**
+- [x] **Step 3: 实现 `src/validator/referential.ts`**
 
 ```typescript
 import { ValidationError, ErrorCode, AgentReplayDocument } from './types.ts';
@@ -1129,12 +1129,12 @@ export function validateReferential(doc: unknown): ValidationError[] {
 }
 ```
 
-- [ ] **Step 4: 运行测试验证通过**
+- [x] **Step 4: 运行测试验证通过**
 
 Run: `node --test --import tsx test/referential.test.ts`
 Expected: PASS（9 tests）
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/validator/referential.ts test/referential.test.ts
