@@ -26,7 +26,7 @@
 
 ## 当前状态
 
-- Current task: Task 9（11 个负面用例 fixtures）
+- Current task: Task 10（样例校验测试）
 - Stage: pending dispatch
 - Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
 - Commits: （待派发）
@@ -44,3 +44,4 @@
 - Task 6（validateTokensPlacement）: complete (commit 9ca789f, 5/5 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 7（validateDocument）: complete (commits b13a571..82c81cb, 4/4 + 全套件 22/22 通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过; 附带修复 npm test glob 在 Windows/tsx 下解析 test/ 为 index.json 的 bug)
 - Task 8（样例文档）: complete (commit 43c43d4, 3/3 examples 通过 validateDocument + 合法 JSON, review_mode=standard 无 per-task review，协调者定向验证通过)
+- Task 9（11 个负面用例 fixtures）: complete (commit dc5fd58, 11/11 fixtures INVALID + 合法 JSON, 错误码全部匹配预期, review_mode=standard 无 per-task review，协调者定向验证通过)

@@ -1607,7 +1607,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 - Consumes: 无（静态 JSON 文件）
 - Produces: 11 个故意违规的 JSON 文档 + 1 个 README 索引。`test/negative-cases.test.ts`（Task 11）遍历目录断言每个文件 `validateDocument` 返回非空且错误码匹配预期。文件名 = 用例名，防漂移。
 
-- [ ] **Step 1: 创建 `test/fixtures/invalid/duplicate-event-id.json`**
+- [x] **Step 1: 创建 `test/fixtures/invalid/duplicate-event-id.json`**
 
 ```json
 {
@@ -1636,7 +1636,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 2: 创建 `test/fixtures/invalid/orphan-action-id.json`**
+- [x] **Step 2: 创建 `test/fixtures/invalid/orphan-action-id.json`**
 
 ```json
 {
@@ -1648,7 +1648,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 3: 创建 `test/fixtures/invalid/orphan-decision-id.json`**
+- [x] **Step 3: 创建 `test/fixtures/invalid/orphan-decision-id.json`**
 
 ```json
 {
@@ -1660,7 +1660,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 4: 创建 `test/fixtures/invalid/orphan-parent-event-id.json`**
+- [x] **Step 4: 创建 `test/fixtures/invalid/orphan-parent-event-id.json`**
 
 ```json
 {
@@ -1672,7 +1672,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 5: 创建 `test/fixtures/invalid/orphan-event-id-in-action.json`**
+- [x] **Step 5: 创建 `test/fixtures/invalid/orphan-event-id-in-action.json`**
 
 ```json
 {
@@ -1687,7 +1687,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 6: 创建 `test/fixtures/invalid/circular-parent.json`**
+- [x] **Step 6: 创建 `test/fixtures/invalid/circular-parent.json`**
 
 ```json
 {
@@ -1700,7 +1700,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 7: 创建 `test/fixtures/invalid/llm-call-missing-tokens.json`**
+- [x] **Step 7: 创建 `test/fixtures/invalid/llm-call-missing-tokens.json`**
 
 ```json
 {
@@ -1712,7 +1712,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 8: 创建 `test/fixtures/invalid/non-llm-call-with-tokens.json`**
+- [x] **Step 8: 创建 `test/fixtures/invalid/non-llm-call-with-tokens.json`**
 
 ```json
 {
@@ -1724,7 +1724,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 9: 创建 `test/fixtures/invalid/malformed-ext-type.json`**
+- [x] **Step 9: 创建 `test/fixtures/invalid/malformed-ext-type.json`**
 
 ```json
 {
@@ -1736,7 +1736,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 10: 创建 `test/fixtures/invalid/unknown-core-type.json`**
+- [x] **Step 10: 创建 `test/fixtures/invalid/unknown-core-type.json`**
 
 ```json
 {
@@ -1748,7 +1748,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 11: 创建 `test/fixtures/invalid/missing-required-payload-field.json`**
+- [x] **Step 11: 创建 `test/fixtures/invalid/missing-required-payload-field.json`**
 
 ```json
 {
@@ -1760,7 +1760,7 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 }
 ```
 
-- [ ] **Step 12: 创建 `test/fixtures/invalid/README.md`**
+- [x] **Step 12: 创建 `test/fixtures/invalid/README.md`**
 
 ```markdown
 # 负面用例索引
@@ -1784,12 +1784,12 @@ git commit -m "feat(data-standard): add 3 example replay documents"
 新增 spec scenario 时，同步在此表与目录中增补 fixture，防止用例与 spec 漂移。
 ```
 
-- [ ] **Step 13: 验证所有 11 个 fixture 是合法 JSON**
+- [x] **Step 13: 验证所有 11 个 fixture 是合法 JSON**
 
 Run: `node -e "const fs=require('fs'); const dir='test/fixtures/invalid/'; for (const f of fs.readdirSync(dir).filter(f=>f.endsWith('.json'))) { JSON.parse(fs.readFileSync(dir+f,'utf8')); console.log(f+' OK'); }"`
 Expected: 11 行 `<file> OK`
 
-- [ ] **Step 14: Commit**
+- [x] **Step 14: Commit**
 
 ```bash
 git add test/fixtures/invalid/
