@@ -1,0 +1,348 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/agent-replay.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Replay Document v0.1.0",
+  "type": "object",
+  "required": ["schema_version", "session", "events"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "description": "Semver version of the data standard this document conforms to."
+    },
+    "session": { "$ref": "#/definitions/session" },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/event" }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/action" }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/decision" }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "session": {
+      "type": "object",
+      "required": ["id", "agent", "agent_version", "model", "started_at"],
+      "properties": {
+        "id": { "type": "string" },
+        "agent": { "type": "string", "description": "Adapter identifier, e.g. claude-code." },
+        "agent_version": { "type": "string" },
+        "model": { "type": "string" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "goal": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "oneOf": [
+        { "$ref": "#/definitions/coreEvent/read_file" },
+        { "$ref": "#/definitions/coreEvent/edit_file" },
+        { "$ref": "#/definitions/coreEvent/search_code" },
+        { "$ref": "#/definitions/coreEvent/run_test" },
+        { "$ref": "#/definitions/coreEvent/open_browser" },
+        { "$ref": "#/definitions/coreEvent/call_api" },
+        { "$ref": "#/definitions/coreEvent/llm_call" },
+        { "$ref": "#/definitions/coreEvent/decision" },
+        { "$ref": "#/definitions/extensionEvent" }
+      ]
+    },
+    "envelopeFields": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "coreEvent/read_file": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "read_file" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/read_file.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/edit_file": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "edit_file" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/edit_file.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/search_code": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "search_code" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/search_code.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/run_test": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "run_test" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/run_test.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/open_browser": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "open_browser" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/open_browser.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/call_api": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "call_api" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/call_api.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/llm_call": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "llm_call" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/llm_call.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coreEvent/decision": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome", "payload"],
+      "properties": {
+        "type": { "const": "decision" },
+        "payload": { "$ref": "https://agent-replay.org/schemas/0.1.0/events/decision.schema.json" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensionEvent": {
+      "type": "object",
+      "required": ["id", "timestamp", "type", "outcome"],
+      "properties": {
+        "type": { "type": "string", "pattern": "^ext:[a-z0-9-]+:[a-z0-9-]+$" },
+        "payload": { "type": "object", "additionalProperties": true },
+        "payload_schema_ref": { "type": "string" },
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "outcome": { "type": "string", "enum": ["success", "failure", "cancelled"] },
+        "action_id": { "type": "string" },
+        "decision_id": { "type": "string" },
+        "parent_event_id": { "type": "string" },
+        "tokens": {
+          "type": "object",
+          "required": ["input", "output"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 },
+            "cache_read": { "type": "integer", "minimum": 0 },
+            "cache_write": { "type": "integer", "minimum": 0 },
+            "cost_usd": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "required": ["id", "type", "event_ids"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "description": "Action category, e.g. debug, implement, refactor, test." },
+        "event_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "decision_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["id", "chosen"],
+      "properties": {
+        "id": { "type": "string" },
+        "chosen": { "type": "string" },
+        "rejected": { "type": "array", "items": { "type": "string" } },
+        "rationale": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
