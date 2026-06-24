@@ -1,0 +1,13 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/events/decision.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "decision payload",
+  "type": "object",
+  "required": ["chosen"],
+  "properties": {
+    "chosen": { "type": "string", "description": "The option or path selected." },
+    "rejected": { "type": "array", "items": { "type": "string" }, "description": "Options considered but not chosen." },
+    "rationale": { "type": "string", "description": "Free-text reasoning." }
+  },
+  "additionalProperties": false
+}
