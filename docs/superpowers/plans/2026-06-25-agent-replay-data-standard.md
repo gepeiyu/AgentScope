@@ -418,7 +418,7 @@ git commit -m "feat(data-standard): add 8 core event payload schemas"
 - `schema_version` 用 semver pattern
 - `actions`/`decisions` 为 optional 数组
 
-- [ ] **Step 1: 创建 `schemas/agent-replay.schema.json`**
+- [x] **Step 1: 创建 `schemas/agent-replay.schema.json`**
 
 ```json
 {
@@ -773,12 +773,12 @@ git commit -m "feat(data-standard): add 8 core event payload schemas"
 
 > **注**：`definitions.envelopeFields` 为占位定义，实际核心分支内联了完整 envelope 字段（draft-07 不支持 $ref 合并 properties，必须内联）。ajv 会编译每个分支的完整定义。
 
-- [ ] **Step 2: 验证顶层 schema 是合法 JSON**
+- [x] **Step 2: 验证顶层 schema 是合法 JSON**
 
 Run: `node -e "JSON.parse(require('fs').readFileSync('schemas/agent-replay.schema.json','utf8')); console.log('OK')"`
 Expected: `OK`，无错误
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add schemas/agent-replay.schema.json

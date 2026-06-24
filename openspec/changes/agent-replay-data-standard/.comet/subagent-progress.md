@@ -26,7 +26,7 @@
 
 ## 当前状态
 
-- Current task: Task 3（顶层 JSON Schema）
+- Current task: Task 4（Schema loader）
 - Stage: implementing
 - Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
 - Commits: （待派发）
@@ -38,3 +38,4 @@
 
 - Task 1（项目脚手架与依赖）: complete (commits fb11214..53d67ac, tsc --noEmit passes 0 errors, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 2（8 个核心事件 payload schema）: complete (commits e90b914..48affe3, 8/8 schema JSON 校验通过, review_mode=standard 无 per-task review，协调者定向验证通过)
+- Task 3（顶层 JSON Schema）: complete (commits 1a0f88f..ffaa5ef, 348 行顶层 schema，9 oneOf 分支，$id/$ref 匹配验证通过, review_mode=standard 无 per-task review，协调者定向验证通过)
