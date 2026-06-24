@@ -5,7 +5,7 @@
   "description": "Agent Replay data standard — OpenTelemetry for AI Agents",
   "type": "module",
   "scripts": {
-    "test": "node --test --import tsx test/"
+    "test": "node --test --import tsx \"test/*.test.ts\""
   },
   "devDependencies": {
     "ajv": "^8.17.0",
