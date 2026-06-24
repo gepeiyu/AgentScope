@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openspec list *)",
+      "Bash(./node_modules/.bin/openspec list *)",
+      "Bash(unzip -p \"Agent Replay Overview.docx\" word/document.xml)",
+      "Bash(./node_modules/.bin/openspec init *)",
+      "Bash(OPENSPEC_TELEMETRY=0 ./node_modules/.bin/openspec init --tools claude --force)",
+      "Bash(git init *)",
+      "Bash(./node_modules/.bin/openspec --help)",
+      "Bash(./node_modules/.bin/openspec new *)",
+      "Bash(./node_modules/.bin/openspec change *)",
+      "Bash(OPENSPEC_TELEMETRY=0 ./node_modules/.bin/openspec new change agent-replay-data-standard --description \"Define agent-replay.json data standard and five-layer model \\(Event/Action/Decision/Session/Replay\\)\" --json)",
+      "Bash(OPENSPEC_TELEMETRY=0 ./node_modules/.bin/openspec instructions proposal --change agent-replay-data-standard --json)",
+      "Bash(OPENSPEC_TELEMETRY=0 ./node_modules/.bin/openspec instructions specs --change agent-replay-data-standard --json)",
+      "Bash(bash .claude/skills/comet/scripts/comet-hook-guard.sh)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(bash -x *)",
+      "Bash(pwd -P)",
+      "Bash(echo \"pwd -P=$\\(pwd -P\\)\")",
+      "Bash(OPENSPEC_TELEMETRY=0 ./node_modules/.bin/openspec instructions design --change agent-replay-data-standard --json)",
+      "Bash(OPENSPEC_TELEMETRY=0 ./node_modules/.bin/openspec instructions tasks --change agent-replay-data-standard --json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/skills/comet/scripts/comet-hook-guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

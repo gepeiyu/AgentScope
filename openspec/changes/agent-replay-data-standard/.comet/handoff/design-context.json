@@ -1,0 +1,16 @@
+{
+  "change": "agent-replay-data-standard",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "0b12d36300dcd42f8f93764bfab3a3997b62c710227c1bd3c6cc5da644fdd237",
+  "files": [
+    { "path": "openspec/changes/agent-replay-data-standard/proposal.md", "sha256": "e04572a3d8b9ba623fc798e3436985dc6565bdec19494c879fff8758ebab8709" },
+    { "path": "openspec/changes/agent-replay-data-standard/design.md", "sha256": "44f2f24b3d1070c1f3de84313d6d6441ccc8740466e26596668930a2dcba2c8c" },
+    { "path": "openspec/changes/agent-replay-data-standard/tasks.md", "sha256": "b4430620b2d34f8e15e2b2d364f36ac5e39b2a39f17cdc879d31113568f1c04c" },
+    { "path": "openspec/changes/agent-replay-data-standard/specs/agent-replay-schema/spec.md", "sha256": "50dfeae1a2bf1d5dc5a64fcd72df797d710ff0d078734438adda6e380f1d8672" },
+    { "path": "openspec/changes/agent-replay-data-standard/specs/replay-aggregation-model/spec.md", "sha256": "838f4f2a7f823e72f938d8e10d63c96de70742977d741ff6e96b7e8cf315a3a4" },
+    { "path": "openspec/changes/agent-replay-data-standard/specs/replay-event-types/spec.md", "sha256": "06afff4b8296f02be787f13b74a23c55cf167f7d60a2983ee8f264a400fa6830" }
+  ]
+}
