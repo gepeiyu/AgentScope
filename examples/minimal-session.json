@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "session_minimal_0001",
+    "agent": "claude-code",
+    "agent_version": "1.0.0",
+    "model": "claude-opus-4-7",
+    "started_at": "2026-06-25T09:00:00Z",
+    "goal": "Read a single file to verify the data standard."
+  },
+  "events": [
+    {
+      "id": "evt_0001",
+      "timestamp": "2026-06-25T09:00:01Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": {
+        "path": "/home/user/project/README.md",
+        "bytes": 1024
+      }
+    }
+  ]
+}
