@@ -1871,7 +1871,7 @@ git commit -m "test(data-standard): validate 3 example documents against full va
 - Consumes: `validateDocument`（Task 7）、11 个 `test/fixtures/invalid/*.json`（Task 9）、`ErrorCode`（Task 1）
 - Produces: 测试遍历 `test/fixtures/invalid/` 目录，对每个 fixture 断言 `validateDocument` 返回非空错误，且错误码集合包含该文件名对应的预期错误码。预期映射见 `test/fixtures/invalid/README.md`。
 
-- [ ] **Step 1: 写 `test/negative-cases.test.ts`**
+- [x] **Step 1: 写 `test/negative-cases.test.ts`**
 
 ```typescript
 import { test } from 'node:test';
@@ -1927,19 +1927,19 @@ test('no unexpected files in invalid fixtures dir', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试验证通过**
+- [x] **Step 2: 运行测试验证通过**
 
 Run: `node --test --import tsx test/negative-cases.test.ts`
 Expected: PASS（2 tests，覆盖 11 fixtures）
 
 > 如果失败：对照 `test/fixtures/invalid/README.md` 检查文件名与预期错误码映射；检查 fixture 内容确实触发预期错误（如 `circular-parent.json` 的 parent 链是否真的成环）。
 
-- [ ] **Step 3: 运行全部测试**
+- [x] **Step 3: 运行全部测试**
 
 Run: `npm test`
 Expected: 全部通过（schema-loading + referential + tokens-placement + validate-document + validate-examples + negative-cases）
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add test/negative-cases.test.ts

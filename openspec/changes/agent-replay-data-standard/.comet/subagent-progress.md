@@ -26,7 +26,7 @@
 
 ## 当前状态
 
-- Current task: Task 11（负面用例测试）
+- Current task: Task 12（人类可读规范文档）
 - Stage: pending dispatch
 - Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
 - Commits: （待派发）
@@ -46,3 +46,4 @@
 - Task 8（样例文档）: complete (commit 43c43d4, 3/3 examples 通过 validateDocument + 合法 JSON, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 9（11 个负面用例 fixtures）: complete (commit dc5fd58, 11/11 fixtures INVALID + 合法 JSON, 错误码全部匹配预期, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 10（样例校验测试）: complete (commit 4186b50, 4/4 通过 + 全套件 26/26 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
+- Task 11（负面用例测试）: complete (commit 09af0e1, 2/2 通过 + 全套件 28/28 + tsc clean, 11 fixtures 错误码全部匹配, review_mode=standard 无 per-task review，协调者定向验证通过)
