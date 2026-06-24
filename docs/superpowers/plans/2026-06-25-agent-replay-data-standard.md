@@ -1957,7 +1957,7 @@ git commit -m "test(data-standard): validate 11 negative fixtures fail with expe
 - Consumes: 3 个 delta spec（canonical）、Design Doc、8 payload schema 字段定义
 - Produces: 人类可读规范，包含：五层模型概述、envelope 字段表、核心类型枚举表、扩展类型说明、4 个已决设计决策及理由、3 个 open questions。对应 tasks.md 6.1-6.3。
 
-- [ ] **Step 1: 创建 `docs/data-standard.md`**
+- [x] **Step 1: 创建 `docs/data-standard.md`**
 
 ```markdown
 # Agent Replay 数据标准 v0.1.0
@@ -2092,7 +2092,7 @@ adapter 可用 `ext:<adapter>:<name>` 命名空间发射 agent 专属事件：
 - **`payload_schema_ref` 标准格式**：URI？相对路径？版本化？v0.1 仅建议字段存在，不规定格式
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add docs/data-standard.md
