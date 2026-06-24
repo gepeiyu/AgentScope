@@ -797,7 +797,7 @@ git commit -m "feat(data-standard): add top-level agent-replay schema with oneOf
 - Consumes: `schemas/agent-replay.schema.json`（Task 3）、8 个 `schemas/events/*.schema.json`（Task 2）
 - Produces: `loadSchemas(): Ajv` —— 返回一个已编译顶层 schema + 8 payload schema 的 ajv 实例，供 `validateDocument`（Task 7）与测试使用。ajv 实例配置 `ajv-formats` 注册 `date-time` 格式。
 
-- [ ] **Step 1: 写失败测试 `test/schema-loading.test.ts`**
+- [x] **Step 1: 写失败测试 `test/schema-loading.test.ts`**
 
 ```typescript
 import { test } from 'node:test';
@@ -846,12 +846,12 @@ test('loadSchemas rejects unknown core type', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试验证失败**
+- [x] **Step 2: 运行测试验证失败**
 
 Run: `node --test --import tsx test/schema-loading.test.ts`
 Expected: FAIL —— 模块 `../src/validator/schema-loader.ts` 不存在
 
-- [ ] **Step 3: 实现 `src/validator/schema-loader.ts`**
+- [x] **Step 3: 实现 `src/validator/schema-loader.ts`**
 
 ```typescript
 import Ajv from 'ajv';
@@ -890,12 +890,12 @@ export function loadSchemas(): Ajv {
 }
 ```
 
-- [ ] **Step 4: 运行测试验证通过**
+- [x] **Step 4: 运行测试验证通过**
 
 Run: `node --test --import tsx test/schema-loading.test.ts`
 Expected: PASS（4 tests）
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/validator/schema-loader.ts test/schema-loading.test.ts
