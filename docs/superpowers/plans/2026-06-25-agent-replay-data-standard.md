@@ -1274,7 +1274,7 @@ git commit -m "feat(data-standard): add validateTokensPlacement for llm_call-onl
 - Consumes: `loadSchemas`（Task 4）、`validateReferential`（Task 5）、`validateTokensPlacement`（Task 6）、`ValidationError`、`ErrorCode`（Task 1）
 - Produces: `validateDocument(doc: unknown): ValidationError[]` —— 组合三层：ajv 结构校验（错误转 `SCHEMA_VIOLATION`）+ referential + tokensPlacement，全部执行，返回合并错误数组。空 = 有效。
 
-- [ ] **Step 1: 写失败测试 `test/validate-document.test.ts`**
+- [x] **Step 1: 写失败测试 `test/validate-document.test.ts`**
 
 ```typescript
 import { test } from 'node:test';
@@ -1330,12 +1330,12 @@ test('document with tokens placement error returns tokens error (non-short-circu
 });
 ```
 
-- [ ] **Step 2: 运行测试验证失败**
+- [x] **Step 2: 运行测试验证失败**
 
 Run: `node --test --import tsx test/validate-document.test.ts`
 Expected: FAIL —— 模块不存在
 
-- [ ] **Step 3: 实现 `src/validator/index.ts`**
+- [x] **Step 3: 实现 `src/validator/index.ts`**
 
 ```typescript
 import { loadSchemas } from './schema-loader.ts';
@@ -1386,17 +1386,17 @@ export { loadSchemas, validateReferential, validateTokensPlacement };
 export { ValidationError, ErrorCode, AgentReplayDocument } from './types.ts';
 ```
 
-- [ ] **Step 4: 运行测试验证通过**
+- [x] **Step 4: 运行测试验证通过**
 
 Run: `node --test --import tsx test/validate-document.test.ts`
 Expected: PASS（4 tests）
 
-- [ ] **Step 5: 运行全部测试确认无回归**
+- [x] **Step 5: 运行全部测试确认无回归**
 
 Run: `npm test`
 Expected: 所有测试通过（schema-loading + referential + tokens-placement + validate-document）
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/validator/index.ts test/validate-document.test.ts

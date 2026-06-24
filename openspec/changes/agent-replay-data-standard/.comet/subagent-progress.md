@@ -26,7 +26,7 @@
 
 ## 当前状态
 
-- Current task: Task 7（validateDocument）
+- Current task: Task 8（样例文档）
 - Stage: pending dispatch
 - Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
 - Commits: （待派发）
@@ -42,3 +42,4 @@
 - Task 4（Schema loader）: complete (commits d160319..ed2df5c, 4/4 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 5（validateReferential）: complete (commit 053cf72, 9/9 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 6（validateTokensPlacement）: complete (commit 9ca789f, 5/5 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
+- Task 7（validateDocument）: complete (commits b13a571..82c81cb, 4/4 + 全套件 22/22 通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过; 附带修复 npm test glob 在 Windows/tsx 下解析 test/ 为 index.json 的 bug)
