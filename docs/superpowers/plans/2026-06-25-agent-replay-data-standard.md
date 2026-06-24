@@ -103,7 +103,7 @@ tsconfig.json
 - Consumes: 无（首个任务）
 - Produces: `package.json`（含 ajv/ajv-formats/tsx/typescript devDeps + test 脚本）、`tsconfig.json`（ES2022、module ESNext、strict）、`ValidationError` 与 `AgentReplayDocument` 类型定义供后续任务引用
 
-- [ ] **Step 1: 创建 `package.json`**
+- [x] **Step 1: 创建 `package.json`**
 
 ```json
 {
@@ -125,7 +125,7 @@ tsconfig.json
 }
 ```
 
-- [ ] **Step 2: 创建 `tsconfig.json`**
+- [x] **Step 2: 创建 `tsconfig.json`**
 
 ```json
 {
@@ -146,12 +146,12 @@ tsconfig.json
 }
 ```
 
-- [ ] **Step 3: 安装依赖**
+- [x] **Step 3: 安装依赖**
 
 Run: `npm install`
 Expected: node_modules 创建，package-lock.json 更新，ajv/ajv-formats/tsx/typescript 安装成功
 
-- [ ] **Step 4: 创建 `src/validator/types.ts`**
+- [x] **Step 4: 创建 `src/validator/types.ts`**
 
 ```typescript
 /**
@@ -216,12 +216,12 @@ export interface AgentReplayDocument {
 }
 ```
 
-- [ ] **Step 5: 验证 TypeScript 编译通过**
+- [x] **Step 5: 验证 TypeScript 编译通过**
 
 Run: `npx tsc --noEmit`
 Expected: 无错误输出（exit code 0）
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add package.json package-lock.json tsconfig.json src/validator/types.ts

@@ -1,0 +1,39 @@
+# Subagent Progress — agent-replay-data-standard
+
+- Change: agent-replay-data-standard
+- Build mode: subagent-driven-development
+- TDD mode: direct
+- Review mode: standard
+- Plan: docs/superpowers/plans/2026-06-25-agent-replay-data-standard.md
+- Base ref: 466f6495ca0ddef82351ae1d012898f89a85d601
+- Branch: feature/20260625/agent-replay-data-standard
+
+## Task 列表（13 个）
+
+1. 项目脚手架与依赖
+2. 8 个核心事件 payload schema
+3. 顶层 JSON Schema
+4. Schema loader（ajv 实例装配）
+5. validateReferential（引用完整性 + 循环检测）
+6. validateTokensPlacement（tokens 放置约束）
+7. validateDocument（三层校验组合）
+8. 样例文档（正面用例）
+9. 11 个负面用例 fixtures
+10. 样例校验测试
+11. 负面用例测试
+12. 人类可读规范文档
+13. README 与项目收尾
+
+## 当前状态
+
+- Current task: Task 2（8 个核心事件 payload schema）
+- Stage: implementing
+- Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
+- Commits: （待派发）
+- RED/GREEN evidence: N/A（tdd_mode: direct）
+- 已通过审查阶段: 无
+- 未解决反馈: 无
+
+## 完成的 Task
+
+- Task 1（项目脚手架与依赖）: complete (commits fb11214..53d67ac, tsc --noEmit passes 0 errors, review_mode=standard 无 per-task review，协调者定向验证通过)
