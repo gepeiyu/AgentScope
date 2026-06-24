@@ -1807,7 +1807,7 @@ git commit -m "test(data-standard): add 11 negative case fixtures for spec scena
 - Consumes: `validateDocument`（Task 7）、3 个 `examples/*.json`（Task 8）
 - Produces: 测试断言 3 个样例文档通过三层校验（`validateDocument` 返回空数组）。对应 spec `agent-replay-schema` 的 "Minimal valid document" scenario 与 `replay-aggregation-model` 的 "Self-contained replay" scenario。
 
-- [ ] **Step 1: 写 `test/validate-examples.test.ts`**
+- [x] **Step 1: 写 `test/validate-examples.test.ts`**
 
 ```typescript
 import { test } from 'node:test';
@@ -1846,14 +1846,14 @@ test('extension-event.json is valid', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试验证通过**
+- [x] **Step 2: 运行测试验证通过**
 
 Run: `node --test --import tsx test/validate-examples.test.ts`
 Expected: PASS（4 tests）
 
 > 如果失败：检查 Task 8 的样例是否与 schema 字段定义一致（如 `additionalProperties: false` 是否拒绝多余字段、`date-time` 格式是否合法 ISO 8601）。
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add test/validate-examples.test.ts
