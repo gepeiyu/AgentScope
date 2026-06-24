@@ -26,7 +26,7 @@
 
 ## 当前状态
 
-- Current task: Task 6（validateTokensPlacement）
+- Current task: Task 7（validateDocument）
 - Stage: pending dispatch
 - Review-fix round: 0（standard 模式，无 per-task review，仅最终 review）
 - Commits: （待派发）
@@ -41,3 +41,4 @@
 - Task 3（顶层 JSON Schema）: complete (commits 1a0f88f..ffaa5ef, 348 行顶层 schema，9 oneOf 分支，$id/$ref 匹配验证通过, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 4（Schema loader）: complete (commits d160319..ed2df5c, 4/4 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
 - Task 5（validateReferential）: complete (commit 053cf72, 9/9 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)
+- Task 6（validateTokensPlacement）: complete (commit 9ca789f, 5/5 测试通过 + tsc clean, review_mode=standard 无 per-task review，协调者定向验证通过)

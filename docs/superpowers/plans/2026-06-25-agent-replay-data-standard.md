@@ -1155,7 +1155,7 @@ git commit -m "feat(data-standard): add validateReferential for cross-doc refs a
   - `type === "llm_call"` 的事件必须含 `tokens` 对象（且含 input/output，但 input/output 必需由 schema 保证，此处只校验 tokens 存在）
   - `type !== "llm_call"` 的事件禁止含 `tokens`
 
-- [ ] **Step 1: 写失败测试 `test/tokens-placement.test.ts`**
+- [x] **Step 1: 写失败测试 `test/tokens-placement.test.ts`**
 
 ```typescript
 import { test } from 'node:test';
@@ -1210,12 +1210,12 @@ test('read_file without tokens passes', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试验证失败**
+- [x] **Step 2: 运行测试验证失败**
 
 Run: `node --test --import tsx test/tokens-placement.test.ts`
 Expected: FAIL —— 模块不存在
 
-- [ ] **Step 3: 实现 `src/validator/tokens-placement.ts`**
+- [x] **Step 3: 实现 `src/validator/tokens-placement.ts`**
 
 ```typescript
 import { ValidationError, ErrorCode, AgentReplayDocument } from './types.ts';
@@ -1250,12 +1250,12 @@ export function validateTokensPlacement(doc: unknown): ValidationError[] {
 }
 ```
 
-- [ ] **Step 4: 运行测试验证通过**
+- [x] **Step 4: 运行测试验证通过**
 
 Run: `node --test --import tsx test/tokens-placement.test.ts`
 Expected: PASS（5 tests）
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/validator/tokens-placement.ts test/tokens-placement.test.ts
