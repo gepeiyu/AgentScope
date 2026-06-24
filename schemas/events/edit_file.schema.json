@@ -1,0 +1,14 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/events/edit_file.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "edit_file payload",
+  "type": "object",
+  "required": ["path", "diff"],
+  "properties": {
+    "path": { "type": "string", "description": "File path modified." },
+    "diff": { "type": "string", "description": "Unified diff or similar patch representation." },
+    "bytes_added": { "type": "integer", "minimum": 0 },
+    "bytes_removed": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

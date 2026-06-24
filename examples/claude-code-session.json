@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "session_claude_0001",
+    "agent": "claude-code",
+    "agent_version": "1.2.0",
+    "model": "claude-opus-4-7",
+    "started_at": "2026-06-25T10:00:00Z",
+    "ended_at": "2026-06-25T10:15:00Z",
+    "goal": "Fix a failing test in the auth module."
+  },
+  "events": [
+    {
+      "id": "evt_0001",
+      "timestamp": "2026-06-25T10:00:01Z",
+      "type": "llm_call",
+      "outcome": "success",
+      "payload": { "messages_count": 3 },
+      "tokens": { "input": 1200, "output": 350, "cache_read": 800, "cache_write": 200, "cost_usd": 0.012 }
+    },
+    {
+      "id": "evt_0002",
+      "timestamp": "2026-06-25T10:00:05Z",
+      "type": "search_code",
+      "outcome": "success",
+      "payload": { "query": "def authenticate", "scope": "src/", "match_count": 2 },
+      "action_id": "act_0001"
+    },
+    {
+      "id": "evt_0003",
+      "timestamp": "2026-06-25T10:00:10Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "src/auth.py", "bytes": 2048 },
+      "action_id": "act_0001"
+    },
+    {
+      "id": "evt_0004",
+      "timestamp": "2026-06-25T10:05:00Z",
+      "type": "decision",
+      "outcome": "success",
+      "payload": { "chosen": "add retry decorator", "rejected": ["rewrite auth logic", "disable test"], "rationale": "Minimal change, addresses flaky network." },
+      "decision_id": "dec_0001"
+    },
+    {
+      "id": "evt_0005",
+      "timestamp": "2026-06-25T10:06:00Z",
+      "type": "edit_file",
+      "outcome": "success",
+      "payload": { "path": "src/auth.py", "diff": "--- a/src/auth.py\n+++ b/src/auth.py\n@@ -1,3 +1,6 @@\n+import functools\n+\n+@functools.retry(3)\n def authenticate():", "bytes_added": 60, "bytes_removed": 0 },
+      "action_id": "act_0001",
+      "decision_id": "dec_0001"
+    },
+    {
+      "id": "evt_0006",
+      "timestamp": "2026-06-25T10:07:00Z",
+      "type": "run_test",
+      "outcome": "success",
+      "payload": { "command": "pytest tests/test_auth.py", "exit_code": 0, "duration_ms": 4500 },
+      "action_id": "act_0001"
+    },
+    {
+      "id": "evt_0007",
+      "timestamp": "2026-06-25T10:07:30Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "tests/test_auth.py", "bytes": 512 },
+      "parent_event_id": "evt_0006"
+    }
+  ],
+  "actions": [
+    {
+      "id": "act_0001",
+      "type": "debug",
+      "event_ids": ["evt_0002", "evt_0003", "evt_0005", "evt_0006"],
+      "decision_id": "dec_0001"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec_0001",
+      "chosen": "add retry decorator",
+      "rejected": ["rewrite auth logic", "disable test"],
+      "rationale": "Minimal change, addresses flaky network.",
+      "timestamp": "2026-06-25T10:05:00Z"
+    }
+  ]
+}

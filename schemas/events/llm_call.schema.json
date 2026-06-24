@@ -1,0 +1,11 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/events/llm_call.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "llm_call payload",
+  "type": "object",
+  "properties": {
+    "messages_count": { "type": "integer", "minimum": 0, "description": "Number of messages in the LLM call." }
+  },
+  "additionalProperties": false,
+  "description": "Token data rides in the envelope `tokens` field, enforced by validateTokensPlacement."
+}

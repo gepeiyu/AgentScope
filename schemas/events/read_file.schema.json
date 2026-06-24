@@ -1,0 +1,12 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/events/read_file.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "read_file payload",
+  "type": "object",
+  "required": ["path"],
+  "properties": {
+    "path": { "type": "string", "description": "Absolute or workspace-relative file path read by the agent." },
+    "bytes": { "type": "integer", "minimum": 0, "description": "Bytes read, if known." }
+  },
+  "additionalProperties": false
+}

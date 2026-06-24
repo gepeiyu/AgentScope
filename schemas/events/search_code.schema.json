@@ -1,0 +1,13 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/events/search_code.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "search_code payload",
+  "type": "object",
+  "required": ["query"],
+  "properties": {
+    "query": { "type": "string", "description": "Search query or pattern." },
+    "scope": { "type": "string", "description": "Scope of the search (glob, directory, etc.)." },
+    "match_count": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

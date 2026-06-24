@@ -1,0 +1,13 @@
+{
+  "$id": "https://agent-replay.org/schemas/0.1.0/events/run_test.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "run_test payload",
+  "type": "object",
+  "required": ["command", "exit_code"],
+  "properties": {
+    "command": { "type": "string", "description": "Test command executed." },
+    "exit_code": { "type": "integer" },
+    "duration_ms": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

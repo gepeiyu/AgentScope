@@ -1,0 +1,2 @@
+build_command: npx tsc --noEmit
+verify_command: npm test

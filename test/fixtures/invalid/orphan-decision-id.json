@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1.0",
+  "session": { "id": "s1", "agent": "a", "agent_version": "1", "model": "m", "started_at": "2026-06-25T00:00:00Z" },
+  "events": [
+    { "id": "evt_0001", "timestamp": "2026-06-25T00:00:01Z", "type": "read_file", "outcome": "success", "payload": { "path": "/a" }, "decision_id": "dec_missing" }
+  ]
+}

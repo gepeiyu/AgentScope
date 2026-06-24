@@ -1,5 +1,17 @@
 {
-  "dependencies": {
-    "@fission-ai/openspec": "^1.4.1"
+  "name": "agent-replay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent Replay data standard — OpenTelemetry for AI Agents",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --import tsx \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0",
+    "@types/node": "^20.14.0"
   }
 }

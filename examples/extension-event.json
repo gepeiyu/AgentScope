@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "session_ext_0001",
+    "agent": "claude-code",
+    "agent_version": "1.2.0",
+    "model": "claude-opus-4-7",
+    "started_at": "2026-06-25T11:00:00Z",
+    "goal": "Demonstrate extension event type with freeform payload."
+  },
+  "events": [
+    {
+      "id": "evt_0001",
+      "timestamp": "2026-06-25T11:00:01Z",
+      "type": "ext:claude-code:plan-tool",
+      "outcome": "success",
+      "payload": {
+        "plan_steps": ["read files", "edit", "test"],
+        "tool_version": "0.3.0"
+      },
+      "payload_schema_ref": "https://example.com/schemas/claude-code-plan-tool.json"
+    },
+    {
+      "id": "evt_0002",
+      "timestamp": "2026-06-25T11:00:05Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/tmp/plan.md" }
+    }
+  ]
+}
