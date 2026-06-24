@@ -2,6 +2,7 @@
 change: agent-replay-data-standard
 design-doc: docs/superpowers/specs/2026-06-25-agent-replay-data-standard-design.md
 base-ref: 466f6495ca0ddef82351ae1d012898f89a85d601
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 # Agent Replay Data Standard 实施计划
@@ -90,6 +91,7 @@ package.json
 tsconfig.json
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 1: 项目脚手架与依赖
@@ -228,6 +230,7 @@ git add package.json package-lock.json tsconfig.json src/validator/types.ts
 git commit -m "feat(data-standard): scaffold project with ajv, tsx, and ValidationError types"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 2: 8 个核心事件 payload schema
@@ -400,6 +403,7 @@ git add schemas/events/
 git commit -m "feat(data-standard): add 8 core event payload schemas"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 3: 顶层 JSON Schema
@@ -785,6 +789,7 @@ git add schemas/agent-replay.schema.json
 git commit -m "feat(data-standard): add top-level agent-replay schema with oneOf type dispatch"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 4: Schema loader（ajv 实例装配）
@@ -902,6 +907,7 @@ git add src/validator/schema-loader.ts test/schema-loading.test.ts
 git commit -m "feat(data-standard): add schema loader with ajv + payload $ref resolution"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 5: validateReferential（引用完整性 + 循环检测）
@@ -1141,6 +1147,7 @@ git add src/validator/referential.ts test/referential.test.ts
 git commit -m "feat(data-standard): add validateReferential for cross-doc refs and cycle detection"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 6: validateTokensPlacement（tokens 放置约束）
@@ -1262,6 +1269,7 @@ git add src/validator/tokens-placement.ts test/tokens-placement.test.ts
 git commit -m "feat(data-standard): add validateTokensPlacement for llm_call-only token constraint"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 7: validateDocument（三层校验组合）
@@ -1403,6 +1411,7 @@ git add src/validator/index.ts test/validate-document.test.ts
 git commit -m "feat(data-standard): add validateDocument combining schema + referential + tokens checks"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 8: 样例文档（正面用例）
@@ -1585,6 +1594,7 @@ git add examples/
 git commit -m "feat(data-standard): add 3 example replay documents"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 9: 11 个负面用例 fixtures
@@ -1796,6 +1806,7 @@ git add test/fixtures/invalid/
 git commit -m "test(data-standard): add 11 negative case fixtures for spec scenarios"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 10: 样例校验测试
@@ -1860,6 +1871,7 @@ git add test/validate-examples.test.ts
 git commit -m "test(data-standard): validate 3 example documents against full validator"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 11: 负面用例测试
@@ -1946,6 +1958,7 @@ git add test/negative-cases.test.ts
 git commit -m "test(data-standard): validate 11 negative fixtures fail with expected error codes"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 12: 人类可读规范文档
@@ -2099,6 +2112,7 @@ git add docs/data-standard.md
 git commit -m "docs(data-standard): add human-readable spec with five-layer model and decisions"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## Task 13: README 与项目收尾
@@ -2225,6 +2239,7 @@ git add -A
 git commit -m "feat(data-standard): define agent-replay.json v0.1.0 schema and five-layer model"
 ```
 
+archived-with: 2026-06-24-agent-replay-data-standard
 ---
 
 ## 自检清单（实施完成后逐项确认）

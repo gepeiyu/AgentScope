@@ -2,6 +2,8 @@
 comet_change: agent-replay-data-standard
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-06-24-agent-replay-data-standard
+status: final
 ---
 
 # Design Doc: agent-replay-data-standard

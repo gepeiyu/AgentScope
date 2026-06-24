@@ -8,10 +8,11 @@
     "test": "node --test --import tsx \"test/*.test.ts\""
   },
   "devDependencies": {
+    "@fission-ai/openspec": "^1.4.1",
+    "@types/node": "^20.14.0",
     "ajv": "^8.17.0",
     "ajv-formats": "^3.0.1",
     "tsx": "^4.19.0",
-    "typescript": "^5.5.0",
-    "@types/node": "^20.14.0"
+    "typescript": "^5.5.0"
   }
 }
