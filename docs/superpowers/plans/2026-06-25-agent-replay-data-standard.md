@@ -1416,7 +1416,7 @@ git commit -m "feat(data-standard): add validateDocument combining schema + refe
 - Consumes: 顶层 schema（Task 3）——样例必须通过 `validateDocument`
 - Produces: 3 个合法 JSON 文档，供 `test/validate-examples.test.ts`（Task 10）校验。对应 spec `agent-replay-schema` 的 "Minimal valid document" scenario 与 `replay-aggregation-model` 的 "Minimal replayable document" scenario。
 
-- [ ] **Step 1: 创建 `examples/minimal-session.json`**
+- [x] **Step 1: 创建 `examples/minimal-session.json`**
 
 ```json
 {
@@ -1444,7 +1444,7 @@ git commit -m "feat(data-standard): add validateDocument combining schema + refe
 }
 ```
 
-- [ ] **Step 2: 创建 `examples/claude-code-session.json`**
+- [x] **Step 2: 创建 `examples/claude-code-session.json`**
 
 ```json
 {
@@ -1537,7 +1537,7 @@ git commit -m "feat(data-standard): add validateDocument combining schema + refe
 }
 ```
 
-- [ ] **Step 3: 创建 `examples/extension-event.json`**
+- [x] **Step 3: 创建 `examples/extension-event.json`**
 
 ```json
 {
@@ -1573,12 +1573,12 @@ git commit -m "feat(data-standard): add validateDocument combining schema + refe
 }
 ```
 
-- [ ] **Step 4: 验证 3 个文件是合法 JSON**
+- [x] **Step 4: 验证 3 个文件是合法 JSON**
 
 Run: `node -e "for (const f of ['minimal-session','claude-code-session','extension-event']) { JSON.parse(require('fs').readFileSync('examples/'+f+'.json','utf8')); console.log(f+' OK'); }"`
 Expected: 3 行 `<name> OK`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add examples/
