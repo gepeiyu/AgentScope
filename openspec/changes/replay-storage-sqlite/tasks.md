@@ -14,15 +14,15 @@
 
 ## 3. Importer 实现
 
-- [ ] 3.1 实现文档校验：导入前用 ajv 校验 `schemas/agent-replay.schema.json`（依赖 #1 落地）
-- [ ] 3.2 实现 document_hash 计算（canonical JSON 的 SHA-256）
-- [ ] 3.3 实现幂等检查：同 session.id + 同 hash → 跳过；同 session.id + 不同 hash → 报错
-- [ ] 3.4 实现 session 行插入
-- [ ] 3.5 实现 event 行插入：payload_json + 提取 payload_path/command/url 索引列
-- [ ] 3.6 实现 action 行插入
-- [ ] 3.7 实现 decision 行插入
-- [ ] 3.8 实现事务封装：单文档导入全部在一个事务，失败回滚
-- [ ] 3.9 实现批量文件导入：多文件独立导入，汇总成功/失败
+- [x] 3.1 实现文档校验：导入前用 ajv 校验 `schemas/agent-replay.schema.json`（依赖 #1 落地）
+- [x] 3.2 实现 document_hash 计算（canonical JSON 的 SHA-256）
+- [x] 3.3 实现幂等检查：同 session.id + 同 hash → 跳过；同 session.id + 不同 hash → 报错
+- [x] 3.4 实现 session 行插入
+- [x] 3.5 实现 event 行插入：payload_json + 提取 payload_path/command/url 索引列
+- [x] 3.6 实现 action 行插入
+- [x] 3.7 实现 decision 行插入
+- [x] 3.8 实现事务封装：单文档导入全部在一个事务，失败回滚
+- [x] 3.9 实现批量文件导入：多文件独立导入，汇总成功/失败
 
 ## 4. Query API 实现
 
@@ -38,10 +38,10 @@
 
 - [x] 5.1 单元测试：schema 初始化（表存在、外键启用、索引存在）
 - [x] 5.2 单元测试：导入合法文档（session/event/action/decision 行数正确）
-- [ ] 5.3 单元测试：导入非法文档（schema 校验失败，数据库不变）
-- [ ] 5.4 单元测试：幂等导入（同文档二次导入跳过）
-- [ ] 5.5 单元测试：hash 冲突（同 session_id 不同内容报错）
-- [ ] 5.6 单元测试：事务回滚（插入中途失败，全部回滚）
+- [x] 5.3 单元测试：导入非法文档（schema 校验失败，数据库不变）
+- [x] 5.4 单元测试：幂等导入（同文档二次导入跳过）
+- [x] 5.5 单元测试：hash 冲突（同 session_id 不同内容报错）
+- [x] 5.6 单元测试：事务回滚（插入中途失败，全部回滚）
 - [x] 5.7 单元测试：payload 索引列提取（每种核心类型一个用例）
 - [ ] 5.8 单元测试：listSessions（含 event_count 计算）
 - [ ] 5.9 单元测试：getSessionEvents（完整 payload 解析）

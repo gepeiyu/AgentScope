@@ -1335,7 +1335,7 @@ git commit -m "feat(storage): implement document importer with payload extractio
 
 ---
 
-### Task 7：Importer — 校验失败、幂等、hash 冲突、事务回滚、批量导入测试
+### Task 7：Importer — 校验失败、幂等、hash 冲突、事务回滚、批量导入测试 ✅
 
 **文件**：
 - 修改：`test/storage/importer.test.ts`（追加 tasks 5.3, 5.4, 5.5, 5.6 + 批量导入）
