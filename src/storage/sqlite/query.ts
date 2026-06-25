@@ -12,7 +12,7 @@ export function listSessions(): SessionSummary[] {
       `SELECT s.id, s.agent, s.agent_version, s.model, s.started_at, s.ended_at, s.goal,
               (SELECT COUNT(*) FROM event e WHERE e.session_id = s.id) AS event_count
        FROM session s
-       ORDER BY s.started_at DESC`
+       ORDER BY s.started_at DESC, s.id ASC`
     )
     .all() as Array<{
     id: string;
@@ -218,8 +218,8 @@ export function getSessionTokenSummary(sessionId: string): TokenSummary {
       cache_write?: number;
       cost_usd?: number;
     };
-    summary.total_input += tokens.input;
-    summary.total_output += tokens.output;
+    summary.total_input += tokens.input ?? 0;
+    summary.total_output += tokens.output ?? 0;
     summary.total_cache_read += tokens.cache_read ?? 0;
     summary.total_cache_write += tokens.cache_write ?? 0;
     summary.total_cost_usd += tokens.cost_usd ?? 0;

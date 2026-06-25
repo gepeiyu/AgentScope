@@ -177,6 +177,8 @@ export function importDocument(filePath: string): ImportResult {
   `);
 
   const doImport = db.transaction(() => {
+    // 延迟 FK 检查到 COMMIT 时，允许事件按任意顺序插入（child 可先于 parent）
+    db.pragma('defer_foreign_keys = ON');
     // 6a. session
     insertSession.run({
       id: validDoc.session.id,
