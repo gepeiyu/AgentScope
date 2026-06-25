@@ -460,7 +460,7 @@ test/
 - 消费：`types.ts` 中的 `RawEvent`, `SessionState`
 - 产出：`appendEvent()`, `readAllEvents()`, `writeSessionMeta()`, `readSessionMeta()`
 
-- [ ] **步骤 1：编写状态存储测试**
+- [x] **步骤 1：编写状态存储测试**
   ```typescript
   import { describe, it, before, after } from 'node:test';
   import assert from 'node:assert';
@@ -537,13 +537,13 @@ test/
   });
   ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
   ```bash
   npm run test:claude-code -- test/state-store.test.ts
   ```
   预期：失败
 
-- [ ] **步骤 3：实现状态存储**
+- [x] **步骤 3：实现状态存储**
   ```typescript
   // src/adapters/claude-code/state-store.ts
 
@@ -624,13 +624,13 @@ test/
   }
   ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/state-store.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
   ```bash
   git add src/adapters/claude-code/state-store.ts test/state-store.test.ts
   git commit -m "feat: implement NDJSON state store"
