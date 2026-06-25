@@ -10,7 +10,7 @@
 - [x] 2.2 定义复合主键：event (session_id, event_id)、action (session_id, action_id)、decision (session_id, decision_id)
 - [x] 2.3 添加外键约束：event.session_id → session.id；event.parent_event_id → event.event_id（同 session）
 - [x] 2.4 创建索引：idx_event_session_time、idx_event_session_type、idx_event_parent、idx_action_session、idx_decision_session
-- [ ] 2.5 实现 connection.ts：打开数据库、启用 `PRAGMA foreign_keys = ON`、执行 schema.sql 初始化
+- [x] 2.5 实现 connection.ts：打开数据库、启用 `PRAGMA foreign_keys = ON`、执行 schema.sql 初始化
 
 ## 3. Importer 实现
 
@@ -36,7 +36,7 @@
 
 ## 5. 测试
 
-- [ ] 5.1 单元测试：schema 初始化（表存在、外键启用、索引存在）
+- [x] 5.1 单元测试：schema 初始化（表存在、外键启用、索引存在）
 - [ ] 5.2 单元测试：导入合法文档（session/event/action/decision 行数正确）
 - [ ] 5.3 单元测试：导入非法文档（schema 校验失败，数据库不变）
 - [ ] 5.4 单元测试：幂等导入（同文档二次导入跳过）

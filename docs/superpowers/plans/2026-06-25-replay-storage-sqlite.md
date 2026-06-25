@@ -404,7 +404,7 @@ git commit -m "feat(storage): add sqlite schema with four tables and indexes"
 
 ---
 
-### Task 4：连接管理（connection.ts）+ Schema 初始化测试
+### Task 4：连接管理（connection.ts）+ Schema 初始化测试 ✅
 
 **文件**：
 - 创建：`src/storage/sqlite/connection.ts`
