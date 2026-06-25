@@ -1908,7 +1908,7 @@ test/
 - 消费：所有模块
 - 产出：端到端集成测试
 
-- [ ] **步骤 1：编写集成测试**
+- [x] **步骤 1：编写集成测试**
   ```typescript
   import { describe, it, before, after } from 'node:test';
   import assert from 'node:assert';
@@ -2075,13 +2075,13 @@ test/
   });
   ```
 
-- [ ] **步骤 2：运行测试确认通过**
+- [x] **步骤 2：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/integration.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 3：提交**
+- [x] **步骤 3：提交**
   ```bash
   git add test/integration.test.ts
   git commit -m "feat: add integration test"
