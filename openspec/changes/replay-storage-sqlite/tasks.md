@@ -6,10 +6,10 @@
 
 ## 2. Schema 实现
 
-- [ ] 2.1 创建 `src/storage/sqlite/schema.sql`：session/event/action/decision 四张表定义
-- [ ] 2.2 定义复合主键：event (session_id, event_id)、action (session_id, action_id)、decision (session_id, decision_id)
-- [ ] 2.3 添加外键约束：event.session_id → session.id；event.parent_event_id → event.event_id（同 session）
-- [ ] 2.4 创建索引：idx_event_session_time、idx_event_session_type、idx_event_parent、idx_action_session、idx_decision_session
+- [x] 2.1 创建 `src/storage/sqlite/schema.sql`：session/event/action/decision 四张表定义
+- [x] 2.2 定义复合主键：event (session_id, event_id)、action (session_id, action_id)、decision (session_id, decision_id)
+- [x] 2.3 添加外键约束：event.session_id → session.id；event.parent_event_id → event.event_id（同 session）
+- [x] 2.4 创建索引：idx_event_session_time、idx_event_session_type、idx_event_parent、idx_action_session、idx_decision_session
 - [ ] 2.5 实现 connection.ts：打开数据库、启用 `PRAGMA foreign_keys = ON`、执行 schema.sql 初始化
 
 ## 3. Importer 实现

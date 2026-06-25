@@ -315,7 +315,7 @@ git commit -m "feat(storage): add sqlite storage type definitions"
 
 ---
 
-### Task 3：Schema（schema.sql）
+### Task 3：Schema（schema.sql） ✅
 
 **文件**：
 - 创建：`src/storage/sqlite/schema.sql`
