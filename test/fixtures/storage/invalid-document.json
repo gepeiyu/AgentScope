@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "s_bad_001",
+    "agent": "claude-code",
+    "agent_version": "1.0.0"
+  },
+  "events": []
+}
