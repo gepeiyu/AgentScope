@@ -2377,7 +2377,7 @@ git commit -m "feat(storage): add public API re-export for sqlite storage"
 
 ---
 
-### Task 13：集成测试（task 5.12）
+### Task 13：集成测试（task 5.12） ✅
 
 **文件**：
 - 创建：`test/storage/integration.test.ts`

@@ -47,7 +47,7 @@
 - [x] 5.9 单元测试：getSessionEvents（完整 payload 解析）
 - [x] 5.10 单元测试：getEventSubtree（递归 CTE，3 层嵌套）
 - [x] 5.11 单元测试：getSessionTokenSummary（5 个 llm_call 聚合）
-- [ ] 5.12 集成测试：用 #2 产出的真实文档导入并查询
+- [x] 5.12 集成测试：用 #2 产出的真实文档导入并查询
 
 ## 6. 收尾
 
