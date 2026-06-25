@@ -1553,7 +1553,7 @@ test/
 - 消费：所有其他模块
 - 产出：可执行的 hook 入口脚本
 
-- [ ] **步骤 1：创建 hook fixtures**
+- [x] **步骤 1：创建 hook fixtures**
   ```json
   // test/fixtures/hook-sequence/session-start.json
   {
@@ -1600,7 +1600,7 @@ test/
   }
   ```
 
-- [ ] **步骤 2：编写 hook-entry 测试**
+- [x] **步骤 2：编写 hook-entry 测试**
   ```typescript
   import { describe, it, before, after } from 'node:test';
   import assert from 'node:assert';
@@ -1692,13 +1692,13 @@ test/
   });
   ```
 
-- [ ] **步骤 3：运行测试确认失败**
+- [x] **步骤 3：运行测试确认失败**
   ```bash
   npm run test:claude-code -- test/hook-entry.test.ts
   ```
   预期：失败
 
-- [ ] **步骤 4：实现 hook-entry**
+- [x] **步骤 4：实现 hook-entry**
   ```typescript
   // src/adapters/claude-code/hook-entry.ts
 
@@ -1885,13 +1885,13 @@ test/
   });
   ```
 
-- [ ] **步骤 5：运行测试确认通过**
+- [x] **步骤 5：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/hook-entry.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 6：提交**
+- [x] **步骤 6：提交**
   ```bash
   git add src/adapters/claude-code/hook-entry.ts test/hook-entry.test.ts test/fixtures/hook-sequence/*.json
   git commit -m "feat: implement hook entry script"
