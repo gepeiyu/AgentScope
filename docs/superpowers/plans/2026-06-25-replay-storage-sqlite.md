@@ -2326,7 +2326,7 @@ git commit -m "feat(storage): implement getSessionTokenSummary token aggregation
 
 ---
 
-### Task 12：公共导出（index.ts）
+### Task 12：公共导出（index.ts） ✅
 
 **文件**：
 - 创建：`src/storage/sqlite/index.ts`
