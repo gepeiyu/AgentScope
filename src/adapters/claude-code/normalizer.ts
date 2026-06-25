@@ -150,12 +150,12 @@ function shapePayload(eventType: string, pre: RawEvent, post?: RawEvent): Record
  * 从 transcript LLM calls 创建 llm_call 事件
  */
 function createLLMCallEvents(llmCalls: TranscriptLLMCall[]): NormalizedEvent[] {
-  return llmCalls.map(call => ({
+  return llmCalls.map((call, index) => ({
     id: '', // 稍后分配
     timestamp: call.timestamp,
     type: 'llm_call',
     outcome: 'success',
-    payload: undefined, // llm_call 不需要 payload
+    payload: { messages_count: llmCalls.length },
     tokens: {
       input: call.input_tokens,
       output: call.output_tokens,
