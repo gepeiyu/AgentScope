@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hello!",
+      "timestamp": "2024-01-01T00:00:00.000Z",
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 5
+      }
+    }
+  ]
+}
