@@ -150,8 +150,42 @@ export function queryEventsByOutcome(sessionId: string, outcomes: string[]): Nor
   return rows.map(rowToNormalizedEvent);
 }
 
-export function getEventSubtree(_sessionId: string, _eventId: string): EventSubtreeResult {
-  throw new Error('Not implemented: getEventSubtree');
+/**
+ * 获取指定事件及其所有后代（传递性，via parent_event_id），递归 CTE。
+ * 返回 { root, descendants }，descendants 不含 root。
+ * 根事件不存在时抛 Error('Event not found: ...')。
+ */
+export function getEventSubtree(sessionId: string, eventId: string): EventSubtreeResult {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `WITH RECURSIVE subtree AS (
+         SELECT event_id, timestamp, type, outcome, parent_event_id, action_id, decision_id,
+                payload_json, tokens_json, 0 AS depth
+         FROM event
+         WHERE session_id = ? AND event_id = ?
+         UNION ALL
+         SELECT e.event_id, e.timestamp, e.type, e.outcome, e.parent_event_id, e.action_id,
+                e.decision_id, e.payload_json, e.tokens_json, s.depth + 1
+         FROM event e
+         JOIN subtree s ON e.session_id = ? AND e.parent_event_id = s.event_id
+       )
+       SELECT event_id, timestamp, type, outcome, parent_event_id, action_id, decision_id,
+              payload_json, tokens_json
+       FROM subtree
+       ORDER BY timestamp ASC`
+    )
+    .all(sessionId, eventId, sessionId) as EventRow[];
+
+  if (rows.length === 0) {
+    throw new Error(`Event not found: session=${sessionId} event=${eventId}`);
+  }
+
+  const rootRow = rows.find(r => r.event_id === eventId)!;
+  const root = rowToNormalizedEvent(rootRow);
+  const descendants = rows.filter(r => r.event_id !== eventId).map(rowToNormalizedEvent);
+
+  return { root, descendants };
 }
 
 export function getSessionTokenSummary(_sessionId: string): TokenSummary {

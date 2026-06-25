@@ -190,4 +190,51 @@ describe('query', () => {
       assert.deepStrictEqual(events, []);
     });
   });
+
+  describe('getEventSubtree (task 5.10)', () => {
+    it('should return root + all descendants for 3-level tree', () => {
+      importDocument(path.join(FIXTURES, 'nested-tree.json'));
+      const result = getEventSubtree('s_nested_001', 'evt_root');
+      assert.strictEqual(result.root.id, 'evt_root');
+      // 后代：evt_child_a, evt_child_b, evt_grandchild_a1, evt_grandchild_a2
+      assert.strictEqual(result.descendants.length, 4);
+      const descendantIds = result.descendants.map(e => e.id).sort();
+      assert.deepStrictEqual(
+        descendantIds,
+        ['evt_child_a', 'evt_child_b', 'evt_grandchild_a1', 'evt_grandchild_a2']
+      );
+    });
+
+    it('should return only root for leaf event', () => {
+      importDocument(path.join(FIXTURES, 'nested-tree.json'));
+      const result = getEventSubtree('s_nested_001', 'evt_grandchild_a1');
+      assert.strictEqual(result.root.id, 'evt_grandchild_a1');
+      assert.deepStrictEqual(result.descendants, []);
+    });
+
+    it('should return subtree for middle-level event', () => {
+      importDocument(path.join(FIXTURES, 'nested-tree.json'));
+      const result = getEventSubtree('s_nested_001', 'evt_child_a');
+      assert.strictEqual(result.root.id, 'evt_child_a');
+      // evt_child_a 的后代：evt_grandchild_a1, evt_grandchild_a2
+      assert.strictEqual(result.descendants.length, 2);
+      const ids = result.descendants.map(e => e.id).sort();
+      assert.deepStrictEqual(ids, ['evt_grandchild_a1', 'evt_grandchild_a2']);
+    });
+
+    it('should not include orphan event (no parent) in root subtree', () => {
+      importDocument(path.join(FIXTURES, 'nested-tree.json'));
+      const result = getEventSubtree('s_nested_001', 'evt_root');
+      const allIds = [result.root.id, ...result.descendants.map(e => e.id)];
+      assert.ok(!allIds.includes('evt_orphan'));
+    });
+
+    it('should parse payload in subtree events', () => {
+      importDocument(path.join(FIXTURES, 'nested-tree.json'));
+      const result = getEventSubtree('s_nested_001', 'evt_root');
+      assert.deepStrictEqual(result.root.payload, { path: '/root' });
+      const childA = result.descendants.find(e => e.id === 'evt_child_a')!;
+      assert.deepStrictEqual(childA.payload, { path: '/a' });
+    });
+  });
 });
