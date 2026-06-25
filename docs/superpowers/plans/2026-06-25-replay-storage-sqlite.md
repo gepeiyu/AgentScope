@@ -132,7 +132,7 @@ git commit -m "chore(storage): add better-sqlite3 dependency for sqlite storage 
 
 ---
 
-### Task 2：类型定义（types.ts）
+### Task 2：类型定义（types.ts） ✅
 
 **文件**：
 - 创建：`src/storage/sqlite/types.ts`
