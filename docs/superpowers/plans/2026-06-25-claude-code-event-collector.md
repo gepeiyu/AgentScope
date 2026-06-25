@@ -139,7 +139,7 @@ test/
 - 消费：无
 - 产出：`RawEvent`, `NormalizedEvent`, `SessionState` 类型
 
-- [ ] **步骤 1：编写类型测试（先写失败测试）**
+- [x] **步骤 1：编写类型测试（先写失败测试）**
   ```typescript
   import { describe, it } from 'node:test';
   import assert from 'node:assert';
@@ -181,13 +181,13 @@ test/
   });
   ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
   ```bash
   npm run test:claude-code -- test/types.test.ts
   ```
   预期：失败（模块不存在）
 
-- [ ] **步骤 3：实现类型定义**
+- [x] **步骤 3：实现类型定义**
   ```typescript
   // src/adapters/claude-code/types.ts
 
@@ -266,13 +266,13 @@ test/
   }
   ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/types.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
   ```bash
   git add src/adapters/claude-code/types.ts test/types.test.ts
   git commit -m "feat: add type definitions for claude-code adapter"
