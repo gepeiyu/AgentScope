@@ -1,8 +1,8 @@
 ## 1. 项目脚手架
 
-- [ ] 1.1 创建 `src/storage/sqlite/` 目录结构
-- [ ] 1.2 添加依赖：better-sqlite3、@types/better-sqlite3
-- [ ] 1.3 配置数据库文件路径（默认 `./replay-db/replay.db`，支持环境变量 `REPLAY_DB_PATH`）
+- [x] 1.1 创建 `src/storage/sqlite/` 目录结构
+- [x] 1.2 添加依赖：better-sqlite3、@types/better-sqlite3
+- [x] 1.3 配置数据库文件路径（默认 `./replay-db/replay.db`，支持环境变量 `REPLAY_DB_PATH`）
 
 ## 2. Schema 实现
 
