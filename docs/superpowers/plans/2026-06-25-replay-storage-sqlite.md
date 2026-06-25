@@ -625,7 +625,7 @@ git commit -m "feat(storage): implement singleton connection with schema initial
 
 ---
 
-### Task 5：测试 Fixtures（合法/非法/嵌套文档）
+### Task 5：测试 Fixtures（合法/非法/嵌套文档） ✅
 
 **文件**：
 - 创建：`test/fixtures/storage/valid-document.json`
