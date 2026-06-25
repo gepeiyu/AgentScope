@@ -31,7 +31,7 @@
 - [x] 4.3 实现 `queryEventsByTimeRange(sessionId, from, to)`：用 idx_event_session_time
 - [x] 4.4 实现 `queryEventsByType(sessionId, types[])`：用 idx_event_session_type
 - [x] 4.5 实现 `queryEventsByOutcome(sessionId, outcomes[])`
-- [ ] 4.6 实现 `getEventSubtree(sessionId, eventId)`：递归 CTE 遍历 parent_event_id
+- [x] 4.6 实现 `getEventSubtree(sessionId, eventId)`：递归 CTE 遍历 parent_event_id
 - [ ] 4.7 实现 `getSessionTokenSummary(sessionId)`：聚合 llm_call 事件的 tokens
 
 ## 5. 测试
@@ -45,7 +45,7 @@
 - [x] 5.7 单元测试：payload 索引列提取（每种核心类型一个用例）
 - [x] 5.8 单元测试：listSessions（含 event_count 计算）
 - [x] 5.9 单元测试：getSessionEvents（完整 payload 解析）
-- [ ] 5.10 单元测试：getEventSubtree（递归 CTE，3 层嵌套）
+- [x] 5.10 单元测试：getEventSubtree（递归 CTE，3 层嵌套）
 - [ ] 5.11 单元测试：getSessionTokenSummary（5 个 llm_call 聚合）
 - [ ] 5.12 集成测试：用 #2 产出的真实文档导入并查询
 

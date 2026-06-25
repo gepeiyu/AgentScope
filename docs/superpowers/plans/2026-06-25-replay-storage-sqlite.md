@@ -2066,7 +2066,7 @@ git commit -m "feat(storage): implement time-range, type, and outcome queries"
 
 ---
 
-### Task 10：Query API — getEventSubtree（递归 CTE）
+### Task 10：Query API — getEventSubtree（递归 CTE） ✅
 
 **文件**：
 - 修改：`src/storage/sqlite/query.ts`（实现 getEventSubtree）
