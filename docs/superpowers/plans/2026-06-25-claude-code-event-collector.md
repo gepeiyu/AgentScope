@@ -2100,7 +2100,7 @@ test/
 - 消费：无
 - 产出：配置示例与安装文档
 
-- [ ] **步骤 1：创建设置示例**
+- [x] **步骤 1：创建设置示例**
   ```json
   // .claude/settings.json.example
   {
@@ -2113,7 +2113,7 @@ test/
   }
   ```
 
-- [ ] **步骤 2：创建公共导出**
+- [x] **步骤 2：创建公共导出**
   ```typescript
   // src/adapters/claude-code/index.ts
 
@@ -2126,7 +2126,7 @@ test/
   // 不导出 hook-entry（它是可执行脚本）
   ```
 
-- [ ] **步骤 3：创建设置文档**
+- [x] **步骤 3：创建设置文档**
   ```markdown
   # Claude Code Adapter Setup
 
@@ -2182,13 +2182,13 @@ test/
   ```
   ```
 
-- [ ] **步骤 4：运行所有测试确认**
+- [x] **步骤 4：运行所有测试确认**
   ```bash
   npm run test:claude-code
   ```
   预期：全部通过
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
   ```bash
   git add .claude/settings.json.example docs/claude-code-setup.md src/adapters/claude-code/index.ts
   git commit -m "feat: add configuration and setup documentation"
