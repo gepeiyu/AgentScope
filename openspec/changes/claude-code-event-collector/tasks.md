@@ -1,8 +1,8 @@
 ## 1. 项目脚手架
 
-- [ ] 1.1 创建 `src/adapters/claude-code/` 目录结构与 tsconfig
-- [ ] 1.2 添加依赖：ajv（schema 校验）、typescript、tsx（运行时）
-- [ ] 1.3 配置 `package.json` 脚本：build、dev、test
+- [x] 1.1 创建 `src/adapters/claude-code/` 目录结构与 tsconfig
+- [x] 1.2 添加依赖：ajv（schema 校验）、typescript、tsx（运行时）
+- [x] 1.3 配置 `package.json` 脚本：build、dev、test
 
 ## 2. Hook Adapter 实现
 
