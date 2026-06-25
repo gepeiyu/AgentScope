@@ -51,5 +51,5 @@
 
 ## 6. 收尾
 
-- [ ] 6.1 运行 `openspec validate replay-storage-sqlite` 通过
-- [ ] 6.2 git commit：`feat(storage): SQLite schema, importer, and query API`
+- [x] 6.1 运行 `openspec validate replay-storage-sqlite` 通过
+- [x] 6.2 git commit：`feat(storage): SQLite schema, importer, and query API`
