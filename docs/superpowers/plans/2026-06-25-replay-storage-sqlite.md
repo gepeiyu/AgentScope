@@ -82,7 +82,7 @@ test/
 - 消费：无
 - 产出：可 import 的 `src/storage/sqlite/` 目录、已安装的 better-sqlite3
 
-- [ ] **步骤 1：创建目录结构**
+- [x] **步骤 1：创建目录结构**
 
 ```bash
 mkdir -p src/storage/sqlite
@@ -90,14 +90,14 @@ mkdir -p test/storage
 mkdir -p test/fixtures/storage
 ```
 
-- [ ] **步骤 2：添加 better-sqlite3 依赖**
+- [x] **步骤 2：添加 better-sqlite3 依赖**
 
 ```bash
 npm install better-sqlite3@^11.0.0
 npm install --save-dev @types/better-sqlite3
 ```
 
-- [ ] **步骤 3：验证依赖安装**
+- [x] **步骤 3：验证依赖安装**
 
 ```bash
 node -e "const Database = require('better-sqlite3'); const db = new Database(':memory:'); console.log(db.prepare('SELECT 1 as x').get());"
@@ -105,7 +105,7 @@ node -e "const Database = require('better-sqlite3'); const db = new Database(':m
 
 预期输出：`{ x: 1 }`
 
-- [ ] **步骤 4：更新 package.json scripts（可选，现有 npm test 已覆盖 test/storage）**
+- [x] **步骤 4：更新 package.json scripts（可选，现有 npm test 已覆盖 test/storage）**
 
 确认 `package.json` 的 `test` 脚本为 `node --test --import tsx "test/*.test.ts"`。若要包含 `test/storage/*.test.ts`，改为：
 
@@ -123,7 +123,7 @@ node -e "const Database = require('better-sqlite3'); const db = new Database(':m
 npm test
 ```
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
 
 ```bash
 git add package.json package-lock.json
@@ -142,7 +142,7 @@ git commit -m "chore(storage): add better-sqlite3 dependency for sqlite storage 
 - 消费：`src/adapters/claude-code/types.ts`（`NormalizedEvent`, `SessionState`）
 - 产出：`ImportResult`, `ImportBatchResult`, `SessionSummary`, `EventSubtreeResult`, `TokenSummary`, `DatabaseNotOpenError`
 
-- [ ] **步骤 1：编写类型测试（先写失败测试）**
+- [x] **步骤 1：编写类型测试（先写失败测试）**
 
 ```typescript
 // test/storage/types.test.ts
@@ -226,7 +226,7 @@ describe('storage types', () => {
 });
 ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
 
 ```bash
 npm test -- test/storage/types.test.ts
@@ -234,7 +234,7 @@ npm test -- test/storage/types.test.ts
 
 预期：失败（模块不存在）
 
-- [ ] **步骤 3：实现类型定义**
+- [x] **步骤 3：实现类型定义**
 
 ```typescript
 // src/storage/sqlite/types.ts
@@ -298,7 +298,7 @@ export class DatabaseNotOpenError extends Error {
 }
 ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/types.test.ts
@@ -306,7 +306,7 @@ npm test -- test/storage/types.test.ts
 
 预期：通过
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
 
 ```bash
 git add src/storage/sqlite/types.ts test/storage/types.test.ts
@@ -324,7 +324,7 @@ git commit -m "feat(storage): add sqlite storage type definitions"
 - 消费：无
 - 产出：四表 + 5 索引的 DDL，由 `connection.ts` 加载执行
 
-- [ ] **步骤 1：编写 schema.sql**
+- [x] **步骤 1：编写 schema.sql**
 
 ```sql
 -- src/storage/sqlite/schema.sql
@@ -395,7 +395,7 @@ CREATE INDEX IF NOT EXISTS idx_action_session ON action(session_id);
 CREATE INDEX IF NOT EXISTS idx_decision_session ON decision(session_id);
 ```
 
-- [ ] **步骤 2：提交**
+- [x] **步骤 2：提交**
 
 ```bash
 git add src/storage/sqlite/schema.sql
@@ -414,7 +414,7 @@ git commit -m "feat(storage): add sqlite schema with four tables and indexes"
 - 消费：`schema.sql`、`types.ts`（`DatabaseNotOpenError`）
 - 产出：`openDatabase(path?)`, `closeDatabase()`, `getDb(): Database`
 
-- [ ] **步骤 1：编写连接与 schema 初始化测试（tasks 5.1）**
+- [x] **步骤 1：编写连接与 schema 初始化测试（tasks 5.1）**
 
 ```typescript
 // test/storage/connection.test.ts
@@ -525,7 +525,7 @@ describe('connection', () => {
 });
 ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
 
 ```bash
 npm test -- test/storage/connection.test.ts
@@ -533,7 +533,7 @@ npm test -- test/storage/connection.test.ts
 
 预期：失败（模块不存在）
 
-- [ ] **步骤 3：实现 connection.ts**
+- [x] **步骤 3：实现 connection.ts**
 
 ```typescript
 // src/storage/sqlite/connection.ts
@@ -608,7 +608,7 @@ export function closeDatabase(): void {
 }
 ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/connection.test.ts
@@ -616,7 +616,7 @@ npm test -- test/storage/connection.test.ts
 
 预期：全部通过（8 个测试）
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
 
 ```bash
 git add src/storage/sqlite/connection.ts test/storage/connection.test.ts
@@ -637,7 +637,7 @@ git commit -m "feat(storage): implement singleton connection with schema initial
 - 消费：无
 - 产出：测试用 JSON 文档（通过 #1 schema 校验的合法文档 + 故意违规的非法文档）
 
-- [ ] **步骤 1：创建合法文档 fixture（含多 payload 类型 + llm_call tokens）**
+- [x] **步骤 1：创建合法文档 fixture（含多 payload 类型 + llm_call tokens）**
 
 ```json
 // test/fixtures/storage/valid-document.json
@@ -734,7 +734,7 @@ git commit -m "feat(storage): implement singleton connection with schema initial
 
 注意：此 fixture 含 10 个事件（5 个核心类型 + 5 个 llm_call），匹配 spec scenario "session with 5 llm_call events"。Token 求和：input=1500, output=750, cache_read=150, cache_write=75, cost_usd=0.015。
 
-- [ ] **步骤 2：创建 hash 冲突用 fixture（同 session_id 不同内容）**
+- [x] **步骤 2：创建 hash 冲突用 fixture（同 session_id 不同内容）**
 
 ```json
 // test/fixtures/storage/valid-document-v2.json
@@ -761,7 +761,7 @@ git commit -m "feat(storage): implement singleton connection with schema initial
 }
 ```
 
-- [ ] **步骤 3：创建非法文档 fixture（缺少必填字段）**
+- [x] **步骤 3：创建非法文档 fixture（缺少必填字段）**
 
 ```json
 // test/fixtures/storage/invalid-document.json
@@ -778,7 +778,7 @@ git commit -m "feat(storage): implement singleton connection with schema initial
 
 注意：此文档缺少 `session.model`、`session.started_at`，且 `events` 为空（minItems=1），会触发 SCHEMA_VIOLATION。
 
-- [ ] **步骤 4：创建 3 层嵌套树 fixture**
+- [x] **步骤 4：创建 3 层嵌套树 fixture**
 
 ```json
 // test/fixtures/storage/nested-tree.json
@@ -842,7 +842,7 @@ git commit -m "feat(storage): implement singleton connection with schema initial
 }
 ```
 
-- [ ] **步骤 5：验证合法 fixture 通过 #1 schema 校验**
+- [x] **步骤 5：验证合法 fixture 通过 #1 schema 校验**
 
 ```bash
 node --import tsx -e "
@@ -871,7 +871,7 @@ console.log('invalid-document errors count:', errors.length);
 
 预期：errors 数量 >= 1（确认非法文档确实被拒绝）。
 
-- [ ] **步骤 6：提交**
+- [x] **步骤 6：提交**
 
 ```bash
 git add test/fixtures/storage/*.json
@@ -890,7 +890,7 @@ git commit -m "test(storage): add storage test fixtures for importer and query t
 - 消费：`connection.ts`（`getDb`）、`validator/index.ts`（`validateDocument`）、`types.ts`（`ImportResult`）、`NormalizedEvent`/`SessionState`
 - 产出：`importDocument(filePath): ImportResult`、`importBatch(filePaths): ImportBatchResult`、内部 `extractPayloadIndex`、`computeDocumentHash`
 
-- [ ] **步骤 1：编写导入合法文档测试 + payload 提取测试（tasks 5.2, 5.7）**
+- [x] **步骤 1：编写导入合法文档测试 + payload 提取测试（tasks 5.2, 5.7）**
 
 ```typescript
 // test/storage/importer.test.ts
@@ -1023,7 +1023,7 @@ describe('importer', () => {
 });
 ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
 
 ```bash
 npm test -- test/storage/importer.test.ts
@@ -1031,7 +1031,7 @@ npm test -- test/storage/importer.test.ts
 
 预期：失败（模块不存在）
 
-- [ ] **步骤 3：实现 importer.ts（先实现核心导入逻辑）**
+- [x] **步骤 3：实现 importer.ts（先实现核心导入逻辑）**
 
 ```typescript
 // src/storage/sqlite/importer.ts
@@ -1318,7 +1318,7 @@ export function importBatch(filePaths: string[]): ImportBatchResult {
 }
 ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/importer.test.ts
@@ -1326,7 +1326,7 @@ npm test -- test/storage/importer.test.ts
 
 预期：导入合法文档 + payload 提取的 9 个测试全部通过。
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
 
 ```bash
 git add src/storage/sqlite/importer.ts test/storage/importer.test.ts
@@ -1344,7 +1344,7 @@ git commit -m "feat(storage): implement document importer with payload extractio
 - 消费：Task 6 的 `importDocument`, `importBatch`
 - 产出：覆盖所有 ImportResult 分支的测试
 
-- [ ] **步骤 1：追加导入失败/幂等/冲突/回滚/批量测试**
+- [x] **步骤 1：追加导入失败/幂等/冲突/回滚/批量测试**
 
 在 `test/storage/importer.test.ts` 文件末尾的 `describe('importer', ...)` 内追加以下 describe 块（在最后一个 `});` 之前）：
 
@@ -1493,7 +1493,7 @@ git commit -m "feat(storage): implement document importer with payload extractio
   });
 ```
 
-- [ ] **步骤 2：运行测试确认通过**
+- [x] **步骤 2：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/importer.test.ts
@@ -1501,7 +1501,7 @@ npm test -- test/storage/importer.test.ts
 
 预期：所有测试通过（合法导入 2 + payload 提取 8 + 非法 2 + 幂等 2 + hash 冲突 2 + 事务回滚 1 + 批量 3 + IO 错误 1 = 21 个）。
 
-- [ ] **步骤 3：提交**
+- [x] **步骤 3：提交**
 
 ```bash
 git add test/storage/importer.test.ts
@@ -1520,7 +1520,7 @@ git commit -m "test(storage): cover importer validation, idempotency, hash misma
 - 消费：`connection.ts`（`getDb`）、`NormalizedEvent`/`SessionState`、`types.ts`（`SessionSummary`）
 - 产出：`listSessions(): SessionSummary[]`、`getSessionEvents(sessionId): NormalizedEvent[]`
 
-- [ ] **步骤 1：编写 listSessions 和 getSessionEvents 测试（tasks 5.8, 5.9）**
+- [x] **步骤 1：编写 listSessions 和 getSessionEvents 测试（tasks 5.8, 5.9）**
 
 ```typescript
 // test/storage/query.test.ts
@@ -1651,7 +1651,7 @@ describe('query', () => {
 
 注意：本任务只实现 `listSessions` 和 `getSessionEvents`。测试文件中 import 了所有查询函数（避免后续任务重复修改 import 语句），但 `queryEventsByTimeRange` 等函数在 Task 9-11 中才实现。Task 8 的 query.ts 会提供抛 `Not implemented` 的占位函数，让 import 不报错；测试中只用占位 describe 块占位，不调用未实现函数。Task 9-11 会替换占位 describe 为真实测试。
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
 
 ```bash
 npm test -- test/storage/query.test.ts
@@ -1659,7 +1659,7 @@ npm test -- test/storage/query.test.ts
 
 预期：失败（模块不存在）
 
-- [ ] **步骤 3：实现 query.ts 的 listSessions 和 getSessionEvents（先这两个）**
+- [x] **步骤 3：实现 query.ts 的 listSessions 和 getSessionEvents（先这两个）**
 
 ```typescript
 // src/storage/sqlite/query.ts
@@ -1775,7 +1775,7 @@ export function getSessionTokenSummary(_sessionId: string): TokenSummary {
 }
 ```
 
-- [ ] **步骤 4：运行测试确认通过（listSessions + getSessionEvents 部分）**
+- [x] **步骤 4：运行测试确认通过（listSessions + getSessionEvents 部分）**
 
 ```bash
 npm test -- test/storage/query.test.ts
@@ -1783,7 +1783,7 @@ npm test -- test/storage/query.test.ts
 
 预期：listSessions（4 个）+ getSessionEvents（5 个）+ placeholder（1 个）全部通过。后续 Task 9-11 会替换 placeholder 为真实查询测试。
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
 
 ```bash
 git add src/storage/sqlite/query.ts test/storage/query.test.ts
@@ -1802,7 +1802,7 @@ git commit -m "feat(storage): implement listSessions and getSessionEvents querie
 - 消费：Task 8 的 query.ts 结构
 - 产出：`queryEventsByTimeRange`, `queryEventsByType`, `queryEventsByOutcome`
 
-- [ ] **步骤 1：用时间范围、类型、outcome 查询测试替换占位 describe**
+- [x] **步骤 1：用时间范围、类型、outcome 查询测试替换占位 describe**
 
 打开 `test/storage/query.test.ts`，将 Task 8 留下的占位 describe 块：
 
@@ -1896,7 +1896,7 @@ git commit -m "feat(storage): implement listSessions and getSessionEvents querie
   });
 ```
 
-- [ ] **步骤 2：实现三个查询函数**
+- [x] **步骤 2：实现三个查询函数**
 
 替换 `src/storage/sqlite/query.ts` 中的三个占位函数：
 
@@ -2049,7 +2049,7 @@ export function getSessionEvents(sessionId: string): NormalizedEvent[] {
 }
 ```
 
-- [ ] **步骤 3：运行测试确认通过**
+- [x] **步骤 3：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/query.test.ts
@@ -2057,7 +2057,7 @@ npm test -- test/storage/query.test.ts
 
 预期：listSessions + getSessionEvents + queryEventsByTimeRange + queryEventsByType + queryEventsByOutcome 全部通过。
 
-- [ ] **步骤 4：提交**
+- [x] **步骤 4：提交**
 
 ```bash
 git add src/storage/sqlite/query.ts test/storage/query.test.ts
@@ -2076,7 +2076,7 @@ git commit -m "feat(storage): implement time-range, type, and outcome queries"
 - 消费：Task 9 的 query.ts 结构
 - 产出：`getEventSubtree(sessionId, eventId): EventSubtreeResult`
 
-- [ ] **步骤 1：追加 getEventSubtree 测试（task 5.10）**
+- [x] **步骤 1：追加 getEventSubtree 测试（task 5.10）**
 
 ```typescript
   describe('getEventSubtree (task 5.10)', () => {
@@ -2127,7 +2127,7 @@ git commit -m "feat(storage): implement time-range, type, and outcome queries"
   });
 ```
 
-- [ ] **步骤 2：实现 getEventSubtree（递归 CTE）**
+- [x] **步骤 2：实现 getEventSubtree（递归 CTE）**
 
 替换 `src/storage/sqlite/query.ts` 中的 `getEventSubtree` 占位函数：
 
@@ -2172,7 +2172,7 @@ export function getEventSubtree(sessionId: string, eventId: string): EventSubtre
 }
 ```
 
-- [ ] **步骤 3：运行测试确认通过**
+- [x] **步骤 3：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/query.test.ts
@@ -2180,7 +2180,7 @@ npm test -- test/storage/query.test.ts
 
 预期：getEventSubtree 的 5 个测试通过。
 
-- [ ] **步骤 4：提交**
+- [x] **步骤 4：提交**
 
 ```bash
 git add src/storage/sqlite/query.ts test/storage/query.test.ts
@@ -2199,7 +2199,7 @@ git commit -m "feat(storage): implement getEventSubtree with recursive CTE"
 - 消费：Task 10 的 query.ts 结构
 - 产出：`getSessionTokenSummary(sessionId): TokenSummary`
 
-- [ ] **步骤 1：追加 getSessionTokenSummary 测试（task 5.11）**
+- [x] **步骤 1：追加 getSessionTokenSummary 测试（task 5.11）**
 
 ```typescript
   describe('getSessionTokenSummary (task 5.11)', () => {
@@ -2263,7 +2263,7 @@ git commit -m "feat(storage): implement getEventSubtree with recursive CTE"
   });
 ```
 
-- [ ] **步骤 2：实现 getSessionTokenSummary**
+- [x] **步骤 2：实现 getSessionTokenSummary**
 
 替换 `src/storage/sqlite/query.ts` 中的 `getSessionTokenSummary` 占位函数：
 
@@ -2309,7 +2309,7 @@ export function getSessionTokenSummary(sessionId: string): TokenSummary {
 }
 ```
 
-- [ ] **步骤 3：运行测试确认通过**
+- [x] **步骤 3：运行测试确认通过**
 
 ```bash
 npm test -- test/storage/query.test.ts
@@ -2317,7 +2317,7 @@ npm test -- test/storage/query.test.ts
 
 预期：getSessionTokenSummary 的 4 个测试通过，query.test.ts 全部测试通过。
 
-- [ ] **步骤 4：提交**
+- [x] **步骤 4：提交**
 
 ```bash
 git add src/storage/sqlite/query.ts test/storage/query.test.ts
@@ -2335,7 +2335,7 @@ git commit -m "feat(storage): implement getSessionTokenSummary token aggregation
 - 消费：所有 storage 模块
 - 产出：统一公共 API 入口
 
-- [ ] **步骤 1：创建 index.ts**
+- [x] **步骤 1：创建 index.ts**
 
 ```typescript
 // src/storage/sqlite/index.ts
@@ -2360,7 +2360,7 @@ export type {
 export { DatabaseNotOpenError } from './types.js';
 ```
 
-- [ ] **步骤 2：运行全部测试确认无回归**
+- [x] **步骤 2：运行全部测试确认无回归**
 
 ```bash
 npm test
@@ -2368,7 +2368,7 @@ npm test
 
 预期：所有测试通过（包括现有 #1/#2 的测试 + storage 测试）。
 
-- [ ] **步骤 3：提交**
+- [x] **步骤 3：提交**
 
 ```bash
 git add src/storage/sqlite/index.ts
@@ -2386,7 +2386,7 @@ git commit -m "feat(storage): add public API re-export for sqlite storage"
 - 消费：所有 storage 模块、`test/fixtures/storage/valid-document.json`、`test/fixtures/storage/nested-tree.json`
 - 产出：端到端集成测试：导入 → 查询 → 验证数据流
 
-- [ ] **步骤 1：编写集成测试（task 5.12）**
+- [x] **步骤 1：编写集成测试（task 5.12）**
 
 ```typescript
 // test/storage/integration.test.ts
@@ -2509,7 +2509,7 @@ describe('storage integration (task 5.12)', () => {
 });
 ```
 
-- [ ] **步骤 2：运行集成测试确认通过**
+- [x] **步骤 2：运行集成测试确认通过**
 
 ```bash
 npm test -- test/storage/integration.test.ts
@@ -2517,7 +2517,7 @@ npm test -- test/storage/integration.test.ts
 
 预期：4 个集成测试全部通过。
 
-- [ ] **步骤 3：提交**
+- [x] **步骤 3：提交**
 
 ```bash
 git add test/storage/integration.test.ts
@@ -2534,7 +2534,7 @@ git commit -m "test(storage): add end-to-end integration test with real fixtures
 - 消费：所有前序任务
 - 产出：通过 OpenSpec validate、全量测试绿、最终 commit
 
-- [ ] **步骤 1：运行全量测试**
+- [x] **步骤 1：运行全量测试**
 
 ```bash
 npm test
@@ -2544,7 +2544,7 @@ npm test
 
 若有失败，定位并修复（不得跳过失败测试）。
 
-- [ ] **步骤 2：运行 OpenSpec validate**
+- [x] **步骤 2：运行 OpenSpec validate**
 
 ```bash
 npx openspec validate replay-storage-sqlite --strict
@@ -2552,7 +2552,7 @@ npx openspec validate replay-storage-sqlite --strict
 
 预期：通过，无错误输出。若有错误，修正 spec 文件或 proposal/design/tasks。
 
-- [ ] **步骤 3：更新 tasks.md 勾选所有完成项**
+- [x] **步骤 3：更新 tasks.md 勾选所有完成项**
 
 打开 `openspec/changes/replay-storage-sqlite/tasks.md`，将所有 `- [ ]` 改为 `- [x]`：
 
@@ -2610,7 +2610,7 @@ npx openspec validate replay-storage-sqlite --strict
 
 注意 5.11 的描述：fixture `valid-document.json` 已包含 5 个 llm_call 事件，匹配 spec scenario "session with 5 llm_call events"。
 
-- [ ] **步骤 4：最终提交**
+- [x] **步骤 4：最终提交**
 
 ```bash
 git add openspec/changes/replay-storage-sqlite/tasks.md
@@ -2633,7 +2633,7 @@ OpenSpec validate passes.
 Closes replay-storage-sqlite change."
 ```
 
-- [ ] **步骤 5：验证最终状态**
+- [x] **步骤 5：验证最终状态**
 
 ```bash
 npm test
