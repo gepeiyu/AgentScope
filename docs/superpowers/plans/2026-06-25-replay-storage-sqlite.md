@@ -1792,7 +1792,7 @@ git commit -m "feat(storage): implement listSessions and getSessionEvents querie
 
 ---
 
-### Task 9：Query API — queryEventsByTimeRange + queryEventsByType + queryEventsByOutcome
+### Task 9：Query API — queryEventsByTimeRange + queryEventsByType + queryEventsByOutcome ✅
 
 **文件**：
 - 修改：`src/storage/sqlite/query.ts`（实现三个查询函数）

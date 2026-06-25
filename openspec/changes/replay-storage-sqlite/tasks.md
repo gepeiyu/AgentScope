@@ -28,9 +28,9 @@
 
 - [x] 4.1 实现 `listSessions()`：返回 session 摘要含 event_count，按 started_at 降序
 - [x] 4.2 实现 `getSessionEvents(sessionId)`：返回完整事件列表（含解析 payload/tokens），按 timestamp 升序
-- [ ] 4.3 实现 `queryEventsByTimeRange(sessionId, from, to)`：用 idx_event_session_time
-- [ ] 4.4 实现 `queryEventsByType(sessionId, types[])`：用 idx_event_session_type
-- [ ] 4.5 实现 `queryEventsByOutcome(sessionId, outcomes[])`
+- [x] 4.3 实现 `queryEventsByTimeRange(sessionId, from, to)`：用 idx_event_session_time
+- [x] 4.4 实现 `queryEventsByType(sessionId, types[])`：用 idx_event_session_type
+- [x] 4.5 实现 `queryEventsByOutcome(sessionId, outcomes[])`
 - [ ] 4.6 实现 `getEventSubtree(sessionId, eventId)`：递归 CTE 遍历 parent_event_id
 - [ ] 4.7 实现 `getSessionTokenSummary(sessionId)`：聚合 llm_call 事件的 tokens
 
