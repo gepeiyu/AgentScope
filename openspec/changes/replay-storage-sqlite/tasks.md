@@ -37,12 +37,12 @@
 ## 5. 测试
 
 - [x] 5.1 单元测试：schema 初始化（表存在、外键启用、索引存在）
-- [ ] 5.2 单元测试：导入合法文档（session/event/action/decision 行数正确）
+- [x] 5.2 单元测试：导入合法文档（session/event/action/decision 行数正确）
 - [ ] 5.3 单元测试：导入非法文档（schema 校验失败，数据库不变）
 - [ ] 5.4 单元测试：幂等导入（同文档二次导入跳过）
 - [ ] 5.5 单元测试：hash 冲突（同 session_id 不同内容报错）
 - [ ] 5.6 单元测试：事务回滚（插入中途失败，全部回滚）
-- [ ] 5.7 单元测试：payload 索引列提取（每种核心类型一个用例）
+- [x] 5.7 单元测试：payload 索引列提取（每种核心类型一个用例）
 - [ ] 5.8 单元测试：listSessions（含 event_count 计算）
 - [ ] 5.9 单元测试：getSessionEvents（完整 payload 解析）
 - [ ] 5.10 单元测试：getEventSubtree（递归 CTE，3 层嵌套）

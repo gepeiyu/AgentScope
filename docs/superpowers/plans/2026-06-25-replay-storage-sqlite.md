@@ -880,7 +880,7 @@ git commit -m "test(storage): add storage test fixtures for importer and query t
 
 ---
 
-### Task 6：Importer（importer.ts）— 导入合法文档 + payload 提取
+### Task 6：Importer（importer.ts）— 导入合法文档 + payload 提取 ✅
 
 **文件**：
 - 创建：`src/storage/sqlite/importer.ts`
