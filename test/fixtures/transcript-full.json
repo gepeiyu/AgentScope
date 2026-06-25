@@ -1,0 +1,30 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Implement a login page with email and password fields. The page should validate inputs and show error messages. This is a long goal that should be truncated to 500 characters. Let's add more text to make sure it exceeds the limit. More text here. And even more. Still more. Okay, that should be enough. Adding more text to reach over 500 characters. Let's keep going. Almost there. Just a bit more. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Still more text to ensure we hit that 500 character limit easily.",
+      "timestamp": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll help you implement a login page...",
+      "timestamp": "2024-01-01T00:00:01.000Z",
+      "usage": {
+        "input_tokens": 150,
+        "output_tokens": 200,
+        "cache_creation_input_tokens": 50,
+        "cache_read_input_tokens": 30,
+        "cost_usd": 0.00123
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check the existing files...",
+      "timestamp": "2024-01-01T00:00:02.000Z",
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 50
+      }
+    }
+  ]
+}

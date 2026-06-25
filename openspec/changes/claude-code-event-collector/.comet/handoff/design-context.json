@@ -1,0 +1,17 @@
+{
+  "change": "claude-code-event-collector",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "a4d4ebd186aad48959f4dbc002f074c7d7d89bb105f5b2104899e4393b223ffb",
+  "files": [
+    { "path": "openspec/changes/claude-code-event-collector/proposal.md", "sha256": "ffc10c596d5ec95bf290acaa189bf43b7faf97545a53603003e43ea151aba428" },
+    { "path": "openspec/changes/claude-code-event-collector/design.md", "sha256": "7ef91649ccabd5863cc3c85b95bda86779c2233da728dfd566c5de251546ab70" },
+    { "path": "openspec/changes/claude-code-event-collector/tasks.md", "sha256": "75b8d8f7294e2e43e678c20645a49c2866343d99c28eb3957deedfa24abce873" },
+    { "path": "openspec/changes/claude-code-event-collector/specs/claude-code-hook-adapter/spec.md", "sha256": "331e374da6be6e1df8616dd8b5cb47a1a8b154bc0e0068f9cf157dd13fb9baa2" },
+    { "path": "openspec/changes/claude-code-event-collector/specs/claude-code-transcript-parser/spec.md", "sha256": "15e1f3aec2bc8180536df743dd0c5c0ab50a73176c54ed019c3f7965006aa833" },
+    { "path": "openspec/changes/claude-code-event-collector/specs/replay-document-emitter/spec.md", "sha256": "336fde1ceb33b429a8dd836bdf2c4f59431fd0d04acfc513f300ab6cab614403" },
+    { "path": "openspec/changes/claude-code-event-collector/specs/replay-event-normalizer/spec.md", "sha256": "f2bc7011fd8a097b09dfb6bf760102c5850e33f6d4e936c45b8aa2ca84162950" }
+  ]
+}
