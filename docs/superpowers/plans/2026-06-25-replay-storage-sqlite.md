@@ -1510,7 +1510,7 @@ git commit -m "test(storage): cover importer validation, idempotency, hash misma
 
 ---
 
-### Task 8：Query API（query.ts）— listSessions + getSessionEvents
+### Task 8：Query API（query.ts）— listSessions + getSessionEvents ✅
 
 **文件**：
 - 创建：`src/storage/sqlite/query.ts`

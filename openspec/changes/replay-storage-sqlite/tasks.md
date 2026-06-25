@@ -26,8 +26,8 @@
 
 ## 4. Query API 实现
 
-- [ ] 4.1 实现 `listSessions()`：返回 session 摘要含 event_count，按 started_at 降序
-- [ ] 4.2 实现 `getSessionEvents(sessionId)`：返回完整事件列表（含解析 payload/tokens），按 timestamp 升序
+- [x] 4.1 实现 `listSessions()`：返回 session 摘要含 event_count，按 started_at 降序
+- [x] 4.2 实现 `getSessionEvents(sessionId)`：返回完整事件列表（含解析 payload/tokens），按 timestamp 升序
 - [ ] 4.3 实现 `queryEventsByTimeRange(sessionId, from, to)`：用 idx_event_session_time
 - [ ] 4.4 实现 `queryEventsByType(sessionId, types[])`：用 idx_event_session_type
 - [ ] 4.5 实现 `queryEventsByOutcome(sessionId, outcomes[])`
@@ -43,8 +43,8 @@
 - [x] 5.5 单元测试：hash 冲突（同 session_id 不同内容报错）
 - [x] 5.6 单元测试：事务回滚（插入中途失败，全部回滚）
 - [x] 5.7 单元测试：payload 索引列提取（每种核心类型一个用例）
-- [ ] 5.8 单元测试：listSessions（含 event_count 计算）
-- [ ] 5.9 单元测试：getSessionEvents（完整 payload 解析）
+- [x] 5.8 单元测试：listSessions（含 event_count 计算）
+- [x] 5.9 单元测试：getSessionEvents（完整 payload 解析）
 - [ ] 5.10 单元测试：getEventSubtree（递归 CTE，3 层嵌套）
 - [ ] 5.11 单元测试：getSessionTokenSummary（5 个 llm_call 聚合）
 - [ ] 5.12 集成测试：用 #2 产出的真实文档导入并查询
