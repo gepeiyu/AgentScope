@@ -188,6 +188,42 @@ export function getEventSubtree(sessionId: string, eventId: string): EventSubtre
   return { root, descendants };
 }
 
-export function getSessionTokenSummary(_sessionId: string): TokenSummary {
-  throw new Error('Not implemented: getSessionTokenSummary');
+/**
+ * 聚合 session 内所有 llm_call 事件的 tokens。
+ * 从 tokens_json 提取字段求和。无 llm_call 或 session 不存在时返回全 0。
+ */
+export function getSessionTokenSummary(sessionId: string): TokenSummary {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT tokens_json
+       FROM event
+       WHERE session_id = ? AND type = 'llm_call' AND tokens_json IS NOT NULL`
+    )
+    .all(sessionId) as Array<{ tokens_json: string }>;
+
+  const summary: TokenSummary = {
+    total_input: 0,
+    total_output: 0,
+    total_cache_read: 0,
+    total_cache_write: 0,
+    total_cost_usd: 0
+  };
+
+  for (const row of rows) {
+    const tokens = JSON.parse(row.tokens_json) as {
+      input: number;
+      output: number;
+      cache_read?: number;
+      cache_write?: number;
+      cost_usd?: number;
+    };
+    summary.total_input += tokens.input;
+    summary.total_output += tokens.output;
+    summary.total_cache_read += tokens.cache_read ?? 0;
+    summary.total_cache_write += tokens.cache_write ?? 0;
+    summary.total_cost_usd += tokens.cost_usd ?? 0;
+  }
+
+  return summary;
 }

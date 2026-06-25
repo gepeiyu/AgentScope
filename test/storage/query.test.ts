@@ -1,7 +1,7 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert';
 import path from 'node:path';
-import { openDatabase, closeDatabase } from '../../src/storage/sqlite/connection.js';
+import { openDatabase, closeDatabase, getDb } from '../../src/storage/sqlite/connection.js';
 import { importDocument } from '../../src/storage/sqlite/importer.js';
 import {
   listSessions,
@@ -235,6 +235,66 @@ describe('query', () => {
       assert.deepStrictEqual(result.root.payload, { path: '/root' });
       const childA = result.descendants.find(e => e.id === 'evt_child_a')!;
       assert.deepStrictEqual(childA.payload, { path: '/a' });
+    });
+  });
+
+  describe('getSessionTokenSummary (task 5.11)', () => {
+    it('should aggregate tokens across 5 llm_call events', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const summary = getSessionTokenSummary('s_test_001');
+      // evt_0006: input=100, output=50, cache_read=10, cache_write=5, cost=0.001
+      // evt_0007: input=200, output=100, cache_read=20, cache_write=10, cost=0.002
+      // evt_0008: input=300, output=150, cache_read=30, cache_write=15, cost=0.003
+      // evt_0009: input=400, output=200, cache_read=40, cache_write=20, cost=0.004
+      // evt_0010: input=500, output=250, cache_read=50, cache_write=25, cost=0.005
+      assert.strictEqual(summary.total_input, 1500);
+      assert.strictEqual(summary.total_output, 750);
+      assert.strictEqual(summary.total_cache_read, 150);
+      assert.strictEqual(summary.total_cache_write, 75);
+      assert.strictEqual(summary.total_cost_usd, 0.015);
+    });
+
+    it('should return zeros for session with no llm_call events', () => {
+      importDocument(path.join(FIXTURES, 'nested-tree.json'));
+      const summary = getSessionTokenSummary('s_nested_001');
+      assert.strictEqual(summary.total_input, 0);
+      assert.strictEqual(summary.total_output, 0);
+      assert.strictEqual(summary.total_cache_read, 0);
+      assert.strictEqual(summary.total_cache_write, 0);
+      assert.strictEqual(summary.total_cost_usd, 0);
+    });
+
+    it('should return zeros for non-existent session', () => {
+      const summary = getSessionTokenSummary('nonexistent');
+      assert.strictEqual(summary.total_input, 0);
+      assert.strictEqual(summary.total_output, 0);
+      assert.strictEqual(summary.total_cost_usd, 0);
+    });
+
+    it('should handle llm_call with partial token fields', () => {
+      // 构造一个只有 input/output 没有 cache 的 llm_call 文档
+      // 直接用 db 插入测试数据
+      const db = getDb();
+      db.prepare(
+        "INSERT INTO session (id, agent, agent_version, model, started_at, document_hash) VALUES (?, ?, ?, ?, ?, ?)"
+      ).run('s_partial', 'a', '1', 'm', '2026-01-01T00:00:00Z', 'h');
+      db.prepare(
+        "INSERT INTO event (session_id, event_id, timestamp, type, outcome, payload_json, tokens_json) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      ).run(
+        's_partial',
+        'e1',
+        '2026-01-01T00:00:01Z',
+        'llm_call',
+        'success',
+        '{}',
+        JSON.stringify({ input: 50, output: 25 })
+      );
+      const summary = getSessionTokenSummary('s_partial');
+      assert.strictEqual(summary.total_input, 50);
+      assert.strictEqual(summary.total_output, 25);
+      assert.strictEqual(summary.total_cache_read, 0);
+      assert.strictEqual(summary.total_cache_write, 0);
+      assert.strictEqual(summary.total_cost_usd, 0);
     });
   });
 });
