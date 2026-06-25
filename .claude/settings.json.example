@@ -1,0 +1,8 @@
+{
+  "hooks": {
+    "session_start": "npx tsx src/adapters/claude-code/hook-entry.ts",
+    "pre_tool_use": "npx tsx src/adapters/claude-code/hook-entry.ts",
+    "post_tool_use": "npx tsx src/adapters/claude-code/hook-entry.ts",
+    "stop": "npx tsx src/adapters/claude-code/hook-entry.ts"
+  }
+}
