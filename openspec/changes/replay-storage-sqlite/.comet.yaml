@@ -1,5 +1,5 @@
 workflow: full
-phase: design
+phase: build
 context_compression: off
 build_mode: null
 build_pause: null
@@ -10,7 +10,7 @@ isolation: null
 verify_mode: null
 auto_transition: true
 base_ref: null
-design_doc: null
+design_doc: docs/superpowers/specs/2026-06-25-replay-storage-sqlite-design.md
 plan: null
 verify_result: pending
 verification_report: null
@@ -18,3 +18,5 @@ branch_status: pending
 created_at: 2026-06-24
 verified_at: null
 archived: false
+handoff_context: openspec/changes/replay-storage-sqlite/.comet/handoff/design-context.json
+handoff_hash: 00a9fc31d87a51d8b5dfcac3cf0484a8b7e80fce47edb68b53125413c134bbda
