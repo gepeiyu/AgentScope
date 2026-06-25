@@ -1,5 +1,5 @@
 workflow: full
-phase: verify
+phase: archive
 context_compression: off
 build_mode: subagent-driven-development
 build_pause: null
@@ -12,11 +12,11 @@ auto_transition: true
 base_ref: null
 design_doc: docs/superpowers/specs/2026-06-25-replay-storage-sqlite-design.md
 plan: docs/superpowers/plans/2026-06-25-replay-storage-sqlite.md
-verify_result: pending
+verify_result: pass
 verification_report: docs/superpowers/reports/2026-06-25-replay-storage-sqlite-verify.md
 branch_status: handled
 created_at: 2026-06-24
-verified_at: null
-archived: false
+verified_at: 2026-06-25
+archived: true
 handoff_context: openspec/changes/replay-storage-sqlite/.comet/handoff/design-context.json
 handoff_hash: 00a9fc31d87a51d8b5dfcac3cf0484a8b7e80fce47edb68b53125413c134bbda

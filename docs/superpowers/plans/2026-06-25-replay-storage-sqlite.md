@@ -2,6 +2,7 @@
 change: replay-storage-sqlite
 design-doc: docs/superpowers/specs/2026-06-25-replay-storage-sqlite-design.md
 base-ref: 663746cd077fd4b80a823519d0e60c3818d63e04
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 # replay-storage-sqlite 实现计划
@@ -19,6 +20,7 @@ base-ref: 663746cd077fd4b80a823519d0e60c3818d63e04
 
 **技术栈**：TypeScript（ES2022 + ESM）+ better-sqlite3 + ajv（复用 #1）+ node:test + tsx
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ## 全局约束
@@ -34,6 +36,7 @@ base-ref: 663746cd077fd4b80a823519d0e60c3818d63e04
 - 测试运行命令：`npm test`（已配置 `node --test --import tsx "test/*.test.ts"`）
 - better-sqlite3 是 native 模块，安装后需确保 `node_modules/better-sqlite3/build/Release/` 存在
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ## 文件结构
@@ -68,6 +71,7 @@ test/
 - `query.ts`：消费 `NormalizedEvent`/`SessionState` + 扩展类型，只读不写
 - `types.ts`：纯类型，无运行时代码
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ## 任务分解
@@ -130,6 +134,7 @@ git add package.json package-lock.json
 git commit -m "chore(storage): add better-sqlite3 dependency for sqlite storage layer"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 2：类型定义（types.ts） ✅
@@ -313,6 +318,7 @@ git add src/storage/sqlite/types.ts test/storage/types.test.ts
 git commit -m "feat(storage): add sqlite storage type definitions"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 3：Schema（schema.sql） ✅
@@ -402,6 +408,7 @@ git add src/storage/sqlite/schema.sql
 git commit -m "feat(storage): add sqlite schema with four tables and indexes"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 4：连接管理（connection.ts）+ Schema 初始化测试 ✅
@@ -623,6 +630,7 @@ git add src/storage/sqlite/connection.ts test/storage/connection.test.ts
 git commit -m "feat(storage): implement singleton connection with schema initialization"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 5：测试 Fixtures（合法/非法/嵌套文档） ✅
@@ -878,6 +886,7 @@ git add test/fixtures/storage/*.json
 git commit -m "test(storage): add storage test fixtures for importer and query tests"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 6：Importer（importer.ts）— 导入合法文档 + payload 提取 ✅
@@ -1333,6 +1342,7 @@ git add src/storage/sqlite/importer.ts test/storage/importer.test.ts
 git commit -m "feat(storage): implement document importer with payload extraction"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 7：Importer — 校验失败、幂等、hash 冲突、事务回滚、批量导入测试 ✅
@@ -1508,6 +1518,7 @@ git add test/storage/importer.test.ts
 git commit -m "test(storage): cover importer validation, idempotency, hash mismatch, rollback, batch"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 8：Query API（query.ts）— listSessions + getSessionEvents ✅
@@ -1790,6 +1801,7 @@ git add src/storage/sqlite/query.ts test/storage/query.test.ts
 git commit -m "feat(storage): implement listSessions and getSessionEvents queries"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 9：Query API — queryEventsByTimeRange + queryEventsByType + queryEventsByOutcome ✅
@@ -2064,6 +2076,7 @@ git add src/storage/sqlite/query.ts test/storage/query.test.ts
 git commit -m "feat(storage): implement time-range, type, and outcome queries"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 10：Query API — getEventSubtree（递归 CTE） ✅
@@ -2187,6 +2200,7 @@ git add src/storage/sqlite/query.ts test/storage/query.test.ts
 git commit -m "feat(storage): implement getEventSubtree with recursive CTE"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 11：Query API — getSessionTokenSummary ✅
@@ -2324,6 +2338,7 @@ git add src/storage/sqlite/query.ts test/storage/query.test.ts
 git commit -m "feat(storage): implement getSessionTokenSummary token aggregation"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 12：公共导出（index.ts） ✅
@@ -2375,6 +2390,7 @@ git add src/storage/sqlite/index.ts
 git commit -m "feat(storage): add public API re-export for sqlite storage"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 13：集成测试（task 5.12） ✅
@@ -2524,6 +2540,7 @@ git add test/storage/integration.test.ts
 git commit -m "test(storage): add end-to-end integration test with real fixtures"
 ```
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ### Task 14：收尾 — OpenSpec validate + 全量测试 + 最终提交
@@ -2643,6 +2660,7 @@ git log --oneline -5
 
 预期：测试全绿、validate 通过、最近 5 个 commit 包含所有 storage 实现 commit。
 
+archived-with: 2026-06-25-replay-storage-sqlite
 ---
 
 ## 计划完成
