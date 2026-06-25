@@ -113,11 +113,81 @@ describe('query', () => {
     });
   });
 
-  // Task 9-11 会在此处追加 queryEventsByTimeRange/Type/Outcome、getEventSubtree、getSessionTokenSummary 的 describe 块
-  // 占位 describe 让文件结构清晰，Task 9 会替换它
-  describe('placeholder - filled by Task 9-11', () => {
-    it('placeholder', () => {
-      assert.ok(true);
+  describe('queryEventsByTimeRange', () => {
+    it('should return events within inclusive time range', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByTimeRange(
+        's_test_001',
+        '2026-06-25T10:00:02Z',
+        '2026-06-25T10:00:05Z'
+      );
+      // evt_0002 (10:00:02) ~ evt_0005 (10:00:05)，共 4 个
+      assert.strictEqual(events.length, 4);
+      for (const e of events) {
+        assert.ok(e.timestamp >= '2026-06-25T10:00:02Z');
+        assert.ok(e.timestamp <= '2026-06-25T10:00:05Z');
+      }
+    });
+
+    it('should return empty for range with no events', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByTimeRange(
+        's_test_001',
+        '2026-06-26T00:00:00Z',
+        '2026-06-27T00:00:00Z'
+      );
+      assert.deepStrictEqual(events, []);
+    });
+
+    it('should return empty for non-existent session', () => {
+      const events = queryEventsByTimeRange('nonexistent', '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z');
+      assert.deepStrictEqual(events, []);
+    });
+  });
+
+  describe('queryEventsByType', () => {
+    it('should filter by single type', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByType('s_test_001', ['read_file']);
+      assert.strictEqual(events.length, 1);
+      assert.strictEqual(events[0].type, 'read_file');
+    });
+
+    it('should filter by multiple types', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByType('s_test_001', ['read_file', 'edit_file']);
+      assert.strictEqual(events.length, 2);
+    });
+
+    it('should filter by llm_call type', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByType('s_test_001', ['llm_call']);
+      assert.strictEqual(events.length, 5);
+    });
+
+    it('should return empty for non-matching types', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByType('s_test_001', ['nonexistent_type']);
+      assert.deepStrictEqual(events, []);
+    });
+  });
+
+  describe('queryEventsByOutcome', () => {
+    it('should filter by success outcome', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByOutcome('s_test_001', ['success']);
+      assert.strictEqual(events.length, 10);
+    });
+
+    it('should filter by multiple outcomes', () => {
+      importDocument(path.join(FIXTURES, 'valid-document.json'));
+      const events = queryEventsByOutcome('s_test_001', ['failure', 'cancelled']);
+      assert.strictEqual(events.length, 0);
+    });
+
+    it('should return empty for non-existent session', () => {
+      const events = queryEventsByOutcome('nonexistent', ['success']);
+      assert.deepStrictEqual(events, []);
     });
   });
 });

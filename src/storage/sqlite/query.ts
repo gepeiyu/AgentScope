@@ -37,6 +37,38 @@ export function listSessions(): SessionSummary[] {
   }));
 }
 
+type EventRow = {
+  event_id: string;
+  timestamp: string;
+  type: string;
+  outcome: 'success' | 'failure' | 'cancelled';
+  parent_event_id: string | null;
+  action_id: string | null;
+  decision_id: string | null;
+  payload_json: string;
+  tokens_json: string | null;
+};
+
+function rowToNormalizedEvent(r: EventRow): NormalizedEvent {
+  const evt: NormalizedEvent = {
+    id: r.event_id,
+    timestamp: r.timestamp,
+    type: r.type,
+    outcome: r.outcome
+  };
+  const payload = JSON.parse(r.payload_json) as Record<string, unknown>;
+  if (Object.keys(payload).length > 0) {
+    evt.payload = payload;
+  }
+  if (r.parent_event_id) evt.parent_event_id = r.parent_event_id;
+  if (r.action_id) evt.action_id = r.action_id;
+  if (r.decision_id) evt.decision_id = r.decision_id;
+  if (r.tokens_json) {
+    evt.tokens = JSON.parse(r.tokens_json) as NormalizedEvent['tokens'];
+  }
+  return evt;
+}
+
 /**
  * 获取 session 的全部事件，按 timestamp 升序。
  * payload 从 payload_json 解析，tokens 从 tokens_json 解析。
@@ -51,54 +83,71 @@ export function getSessionEvents(sessionId: string): NormalizedEvent[] {
        WHERE session_id = ?
        ORDER BY timestamp ASC`
     )
-    .all(sessionId) as Array<{
-    event_id: string;
-    timestamp: string;
-    type: string;
-    outcome: 'success' | 'failure' | 'cancelled';
-    parent_event_id: string | null;
-    action_id: string | null;
-    decision_id: string | null;
-    payload_json: string;
-    tokens_json: string | null;
-  }>;
+    .all(sessionId) as EventRow[];
 
-  return rows.map(r => {
-    const evt: NormalizedEvent = {
-      id: r.event_id,
-      timestamp: r.timestamp,
-      type: r.type,
-      outcome: r.outcome
-    };
-    const payload = JSON.parse(r.payload_json) as Record<string, unknown>;
-    if (Object.keys(payload).length > 0) {
-      evt.payload = payload;
-    }
-    if (r.parent_event_id) evt.parent_event_id = r.parent_event_id;
-    if (r.action_id) evt.action_id = r.action_id;
-    if (r.decision_id) evt.decision_id = r.decision_id;
-    if (r.tokens_json) {
-      evt.tokens = JSON.parse(r.tokens_json) as NormalizedEvent['tokens'];
-    }
-    return evt;
-  });
+  return rows.map(rowToNormalizedEvent);
 }
 
-// 以下函数在后续 task 实现，先占位导出避免编译错误
+/**
+ * 按 timestamp 范围查询事件（inclusive）。利用 idx_event_session_time。
+ */
 export function queryEventsByTimeRange(
-  _sessionId: string,
-  _from: string,
-  _to: string
+  sessionId: string,
+  from: string,
+  to: string
 ): NormalizedEvent[] {
-  throw new Error('Not implemented: queryEventsByTimeRange');
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT event_id, timestamp, type, outcome, parent_event_id, action_id, decision_id,
+              payload_json, tokens_json
+       FROM event
+       WHERE session_id = ? AND timestamp >= ? AND timestamp <= ?
+       ORDER BY timestamp ASC`
+    )
+    .all(sessionId, from, to) as EventRow[];
+
+  return rows.map(rowToNormalizedEvent);
 }
 
-export function queryEventsByType(_sessionId: string, _types: string[]): NormalizedEvent[] {
-  throw new Error('Not implemented: queryEventsByType');
+/**
+ * 按事件类型过滤（OR 语义）。利用 idx_event_session_type。
+ */
+export function queryEventsByType(sessionId: string, types: string[]): NormalizedEvent[] {
+  if (types.length === 0) return [];
+  const db = getDb();
+  const placeholders = types.map(() => '?').join(',');
+  const rows = db
+    .prepare(
+      `SELECT event_id, timestamp, type, outcome, parent_event_id, action_id, decision_id,
+              payload_json, tokens_json
+       FROM event
+       WHERE session_id = ? AND type IN (${placeholders})
+       ORDER BY timestamp ASC`
+    )
+    .all(sessionId, ...types) as EventRow[];
+
+  return rows.map(rowToNormalizedEvent);
 }
 
-export function queryEventsByOutcome(_sessionId: string, _outcomes: string[]): NormalizedEvent[] {
-  throw new Error('Not implemented: queryEventsByOutcome');
+/**
+ * 按 outcome 过滤（OR 语义）。
+ */
+export function queryEventsByOutcome(sessionId: string, outcomes: string[]): NormalizedEvent[] {
+  if (outcomes.length === 0) return [];
+  const db = getDb();
+  const placeholders = outcomes.map(() => '?').join(',');
+  const rows = db
+    .prepare(
+      `SELECT event_id, timestamp, type, outcome, parent_event_id, action_id, decision_id,
+              payload_json, tokens_json
+       FROM event
+       WHERE session_id = ? AND outcome IN (${placeholders})
+       ORDER BY timestamp ASC`
+    )
+    .all(sessionId, ...outcomes) as EventRow[];
+
+  return rows.map(rowToNormalizedEvent);
 }
 
 export function getEventSubtree(_sessionId: string, _eventId: string): EventSubtreeResult {
