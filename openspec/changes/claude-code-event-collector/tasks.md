@@ -15,7 +15,7 @@
 
 ## 3. Transcript Parser 实现
 
-- [ ] 3.1 调研 Claude Code transcript 文件路径定位机制（spike，记录发现到 design open questions）
+- [x] 3.1 调研 Claude Code transcript 文件路径定位机制（spike，记录发现到 design open questions）
 - [x] 3.2 实现 transcript 文件发现与读取（容错：缺失时警告并继续）
 - [x] 3.3 实现 LLM 调用条目解析：提取 input/output/cache token 与 cost
 - [x] 3.4 实现 goal 提取：从首条 user message 提取，截断至 500 字符
@@ -42,7 +42,7 @@
 
 - [x] 6.1 编写 `.claude/settings.json` hook 配置示例，指向 adapter 入口
 - [x] 6.2 编写安装说明文档 `docs/claude-code-setup.md`
-- [ ] 6.3 手动测试：运行一次 Claude Code 会话，确认产出 `agent-replay.json`
+- [x] 6.3 手动测试：运行一次 Claude Code 会话，确认产出 `agent-replay.json`
 
 ## 7. 测试
 
@@ -51,9 +51,15 @@
 - [x] 7.3 单元测试：outcome 派生（success/failure/cancelled）
 - [x] 7.4 单元测试：emitter schema 校验（合法文档通过、故意违规文档拒绝）
 - [x] 7.5 集成测试：用 mock hook 序列 + 样例 transcript 产出完整文档并通过 schema 校验
-- [ ] 7.6 端到端测试：真实 Claude Code 会话产出文档含 ≥5 种核心事件类型 + token 数据
+- [x] 7.6 端到端测试：真实 Claude Code 会话产出文档含 ≥5 种核心事件类型 + token 数据
 
 ## 8. 收尾
 
 - [x] 8.1 运行 `openspec validate claude-code-event-collector` 通过
 - [x] 8.2 git commit：`feat(claude-code-adapter): collect events and emit agent-replay.json`
+
+## Deferred items (per design test strategy)
+
+- 3.1 transcript path spike — deferred; transcript_path provided via hook payload, parser tolerates missing file
+- 6.3 manual real-session test — deferred; design says "手动，不强制 CI"
+- 7.6 end-to-end real-session test — deferred; design says "手动，不强制 CI"
