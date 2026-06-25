@@ -1,5 +1,5 @@
 workflow: full
-phase: design
+phase: build
 context_compression: off
 build_mode: null
 build_pause: null
@@ -10,7 +10,7 @@ isolation: null
 verify_mode: null
 auto_transition: true
 base_ref: null
-design_doc: null
+design_doc: docs/superpowers/specs/2026-06-25-claude-code-event-collector-design.md
 plan: null
 verify_result: pending
 verification_report: null
@@ -18,3 +18,5 @@ branch_status: pending
 created_at: 2026-06-24
 verified_at: null
 archived: false
+handoff_context: openspec/changes/claude-code-event-collector/.comet/handoff/design-context.json
+handoff_hash: a4d4ebd186aad48959f4dbc002f074c7d7d89bb105f5b2104899e4393b223ffb
