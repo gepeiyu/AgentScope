@@ -1343,7 +1343,7 @@ test/
 - 消费：`types.ts`、`normalizer.ts`、`../../../src/validator/index.ts`
 - 产出：`emitDocument()`, `assembleDocument()` 函数
 
-- [ ] **步骤 1：编写 emitter 测试**
+- [x] **步骤 1：编写 emitter 测试**
   ```typescript
   import { describe, it, before, after } from 'node:test';
   import assert from 'node:assert';
@@ -1419,13 +1419,13 @@ test/
   });
   ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
   ```bash
   npm run test:claude-code -- test/emitter.test.ts
   ```
   预期：失败
 
-- [ ] **步骤 3：实现 emitter**
+- [x] **步骤 3：实现 emitter**
   ```typescript
   // src/adapters/claude-code/emitter.ts
 
@@ -1525,13 +1525,13 @@ test/
   }
   ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/emitter.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
   ```bash
   git add src/adapters/claude-code/emitter.ts test/emitter.test.ts
   git commit -m "feat: implement document emitter with schema validation"
