@@ -1,0 +1,16 @@
+{
+  "change": "replay-storage-sqlite",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "00a9fc31d87a51d8b5dfcac3cf0484a8b7e80fce47edb68b53125413c134bbda",
+  "files": [
+    { "path": "openspec/changes/replay-storage-sqlite/proposal.md", "sha256": "14369746b49c1686c21b1ab4ae1135f89fc4132e5dcfc0967ca38dc3042c9191" },
+    { "path": "openspec/changes/replay-storage-sqlite/design.md", "sha256": "2fd2dedcef878a94a156f4928d60ac31135fb82e0035ffec88da1ab715dd41c2" },
+    { "path": "openspec/changes/replay-storage-sqlite/tasks.md", "sha256": "16e64ba29592c2f6912247d0f9045dd9a3a4b22ea40d8519515873b09bc660fc" },
+    { "path": "openspec/changes/replay-storage-sqlite/specs/replay-document-importer/spec.md", "sha256": "87fa8b550ad812e9348fa2bd46c7d8bcbf3c087a416fc0e50829d8d3dffdfc44" },
+    { "path": "openspec/changes/replay-storage-sqlite/specs/replay-query-api/spec.md", "sha256": "266f7b4d356a8adc9f188a98b014aa661a7f75f50e04ef8fed3047d1a7b54b49" },
+    { "path": "openspec/changes/replay-storage-sqlite/specs/replay-sqlite-schema/spec.md", "sha256": "4597952b507cee80368244e59eb658f6f40e0997890e9c1c509969c8accf8784" }
+  ]
+}
