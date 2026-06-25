@@ -290,7 +290,7 @@ test/
 - 消费：`types.ts` 中的类型
 - 产出：`mapToolName()`, `isTestCommand()` 函数
 
-- [ ] **步骤 1：编写工具映射测试**
+- [x] **步骤 1：编写工具映射测试**
   ```typescript
   import { describe, it } from 'node:test';
   import assert from 'node:assert';
@@ -377,13 +377,13 @@ test/
   });
   ```
 
-- [ ] **步骤 2：运行测试确认失败**
+- [x] **步骤 2：运行测试确认失败**
   ```bash
   npm run test:claude-code -- test/tool-mapping.test.ts
   ```
   预期：失败
 
-- [ ] **步骤 3：实现工具映射**
+- [x] **步骤 3：实现工具映射**
   ```typescript
   // src/adapters/claude-code/tool-mapping.ts
 
@@ -436,13 +436,13 @@ test/
   }
   ```
 
-- [ ] **步骤 4：运行测试确认通过**
+- [x] **步骤 4：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/tool-mapping.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 5：提交**
+- [x] **步骤 5：提交**
   ```bash
   git add src/adapters/claude-code/tool-mapping.ts test/tool-mapping.test.ts
   git commit -m "feat: implement tool name mapping table"
