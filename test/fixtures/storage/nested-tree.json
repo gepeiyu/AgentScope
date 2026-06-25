@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "s_nested_001",
+    "agent": "claude-code",
+    "agent_version": "1.0.0",
+    "model": "claude-3-opus",
+    "started_at": "2026-06-25T10:00:00Z"
+  },
+  "events": [
+    {
+      "id": "evt_root",
+      "timestamp": "2026-06-25T10:00:01Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/root" }
+    },
+    {
+      "id": "evt_child_a",
+      "timestamp": "2026-06-25T10:00:02Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/a" },
+      "parent_event_id": "evt_root"
+    },
+    {
+      "id": "evt_child_b",
+      "timestamp": "2026-06-25T10:00:03Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/b" },
+      "parent_event_id": "evt_root"
+    },
+    {
+      "id": "evt_grandchild_a1",
+      "timestamp": "2026-06-25T10:00:04Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/a1" },
+      "parent_event_id": "evt_child_a"
+    },
+    {
+      "id": "evt_grandchild_a2",
+      "timestamp": "2026-06-25T10:00:05Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/a2" },
+      "parent_event_id": "evt_child_a"
+    },
+    {
+      "id": "evt_orphan",
+      "timestamp": "2026-06-25T10:00:06Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/orphan" }
+    }
+  ]
+}

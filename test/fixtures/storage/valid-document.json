@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "s_test_001",
+    "agent": "claude-code",
+    "agent_version": "1.0.0",
+    "model": "claude-3-opus",
+    "started_at": "2026-06-25T10:00:00Z",
+    "ended_at": "2026-06-25T11:00:00Z",
+    "goal": "Implement login page"
+  },
+  "events": [
+    {
+      "id": "evt_0001",
+      "timestamp": "2026-06-25T10:00:01Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/package.json" }
+    },
+    {
+      "id": "evt_0002",
+      "timestamp": "2026-06-25T10:00:02Z",
+      "type": "edit_file",
+      "outcome": "success",
+      "payload": { "path": "/src/index.ts", "diff": "-old\n+new" }
+    },
+    {
+      "id": "evt_0003",
+      "timestamp": "2026-06-25T10:00:03Z",
+      "type": "run_test",
+      "outcome": "success",
+      "payload": { "command": "npm test", "exit_code": 0 }
+    },
+    {
+      "id": "evt_0004",
+      "timestamp": "2026-06-25T10:00:04Z",
+      "type": "open_browser",
+      "outcome": "success",
+      "payload": { "url": "https://example.com" }
+    },
+    {
+      "id": "evt_0005",
+      "timestamp": "2026-06-25T10:00:05Z",
+      "type": "call_api",
+      "outcome": "success",
+      "payload": { "endpoint": "https://api.example.com/v1/users", "method": "GET", "status_code": 200 }
+    },
+    {
+      "id": "evt_0006",
+      "timestamp": "2026-06-25T10:00:06Z",
+      "type": "llm_call",
+      "outcome": "success",
+      "payload": { "messages_count": 1 },
+      "tokens": { "input": 100, "output": 50, "cache_read": 10, "cache_write": 5, "cost_usd": 0.001 }
+    },
+    {
+      "id": "evt_0007",
+      "timestamp": "2026-06-25T10:00:07Z",
+      "type": "llm_call",
+      "outcome": "success",
+      "payload": { "messages_count": 2 },
+      "tokens": { "input": 200, "output": 100, "cache_read": 20, "cache_write": 10, "cost_usd": 0.002 }
+    },
+    {
+      "id": "evt_0008",
+      "timestamp": "2026-06-25T10:00:08Z",
+      "type": "llm_call",
+      "outcome": "success",
+      "payload": { "messages_count": 3 },
+      "tokens": { "input": 300, "output": 150, "cache_read": 30, "cache_write": 15, "cost_usd": 0.003 }
+    },
+    {
+      "id": "evt_0009",
+      "timestamp": "2026-06-25T10:00:09Z",
+      "type": "llm_call",
+      "outcome": "success",
+      "payload": { "messages_count": 4 },
+      "tokens": { "input": 400, "output": 200, "cache_read": 40, "cache_write": 20, "cost_usd": 0.004 }
+    },
+    {
+      "id": "evt_0010",
+      "timestamp": "2026-06-25T10:00:10Z",
+      "type": "llm_call",
+      "outcome": "success",
+      "payload": { "messages_count": 5 },
+      "tokens": { "input": 500, "output": 250, "cache_read": 50, "cache_write": 25, "cost_usd": 0.005 }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "session": {
+    "id": "s_test_001",
+    "agent": "claude-code",
+    "agent_version": "1.0.0",
+    "model": "claude-3-opus",
+    "started_at": "2026-06-25T10:00:00Z",
+    "ended_at": "2026-06-25T11:00:00Z",
+    "goal": "DIFFERENT GOAL - triggers hash mismatch"
+  },
+  "events": [
+    {
+      "id": "evt_0001",
+      "timestamp": "2026-06-25T10:00:01Z",
+      "type": "read_file",
+      "outcome": "success",
+      "payload": { "path": "/different.json" }
+    }
+  ]
+}
