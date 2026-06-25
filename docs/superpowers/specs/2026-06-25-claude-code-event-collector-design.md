@@ -2,6 +2,8 @@
 comet_change: claude-code-event-collector
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-06-25-claude-code-event-collector
+status: final
 ---
 
 # Design Doc: claude-code-event-collector

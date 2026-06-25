@@ -2,6 +2,7 @@
 change: claude-code-event-collector
 design-doc: docs/superpowers/specs/2026-06-25-claude-code-event-collector-design.md
 base-ref: 3e6ef057aafb5c1d56449570f956e298bca4d17c
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 # claude-code-event-collector 实现计划
@@ -18,6 +19,7 @@ base-ref: 3e6ef057aafb5c1d56449570f956e298bca4d17c
 
 **技术栈**：TypeScript + Node.js + tsx + ajv
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ## 全局约束
@@ -28,6 +30,7 @@ base-ref: 3e6ef057aafb5c1d56449570f956e298bca4d17c
 - session.id 优先使用 hook session_id，否则 UUIDv4
 - 宽容 parser：字段缺失时使用默认值并 stderr 警告
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ## 文件结构
@@ -59,6 +62,7 @@ test/
 └── integration.test.ts
 ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ## 任务分解
@@ -127,6 +131,7 @@ test/
   git commit -m "feat: claude-code adapter project scaffold"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 2：类型定义
@@ -278,6 +283,7 @@ test/
   git commit -m "feat: add type definitions for claude-code adapter"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 3：工具映射表
@@ -448,6 +454,7 @@ test/
   git commit -m "feat: implement tool name mapping table"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 4：状态存储
@@ -636,6 +643,7 @@ test/
   git commit -m "feat: implement NDJSON state store"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 5：Transcript 解析器
@@ -928,6 +936,7 @@ test/
   git commit -m "feat: implement transcript parser"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 6：Normalizer（归一化器）
@@ -1331,6 +1340,7 @@ test/
   git commit -m "feat: implement event normalizer"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 7：Emitter（文档生成器）
@@ -1537,6 +1547,7 @@ test/
   git commit -m "feat: implement document emitter with schema validation"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 8：Hook Entry（入口脚本）
@@ -1897,6 +1908,7 @@ test/
   git commit -m "feat: implement hook entry script"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 9：集成测试
@@ -2087,6 +2099,7 @@ test/
   git commit -m "feat: add integration test"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 10：配置与文档
@@ -2194,6 +2207,7 @@ test/
   git commit -m "feat: add configuration and setup documentation"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ### Task 11：最终验证与提交
@@ -2218,6 +2232,7 @@ test/
   git commit -m "feat(claude-code-adapter): complete implementation - collect events and emit agent-replay.json"
   ```
 
+archived-with: 2026-06-25-claude-code-event-collector
 ---
 
 ## 计划完成
