@@ -2200,19 +2200,19 @@ test/
 
 **文件**：无（验证所有内容）
 
-- [ ] **步骤 1：运行所有测试**
+- [x] **步骤 1：运行所有测试**
   ```bash
   npm run test:claude-code
   ```
   预期：全部通过
 
-- [ ] **步骤 2：运行 OpenSpec 验证**
+- [x] **步骤 2：运行 OpenSpec 验证**
   ```bash
   openspec validate claude-code-event-collector
   ```
   预期：通过
 
-- [ ] **步骤 3：最终提交**
+- [x] **步骤 3：最终提交**
   ```bash
   git add -u
   git commit -m "feat(claude-code-adapter): complete implementation - collect events and emit agent-replay.json"
