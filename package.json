@@ -5,7 +5,10 @@
   "description": "Agent Replay data standard — OpenTelemetry for AI Agents",
   "type": "module",
   "scripts": {
-    "test": "node --test --import tsx \"test/*.test.ts\""
+    "test": "node --test --import tsx \"test/*.test.ts\"",
+    "build:claude-code": "tsc -p src/adapters/claude-code/tsconfig.json",
+    "dev:claude-code": "tsx watch src/adapters/claude-code/hook-entry.ts",
+    "test:claude-code": "node --test --import tsx \"test/*.test.ts\""
   },
   "devDependencies": {
     "@fission-ai/openspec": "^1.4.1",
