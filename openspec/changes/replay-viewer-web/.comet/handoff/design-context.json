@@ -1,0 +1,16 @@
+{
+  "change": "replay-viewer-web",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "05641bfc1ad019234d8f62dec91c1f679788b10aa5ebb53abeb0cbfb094f18d8",
+  "files": [
+    { "path": "openspec/changes/replay-viewer-web/proposal.md", "sha256": "e4d36a88adec943875fa72833ce7664322ca4cf6a5e4085c4b20f19082b99110" },
+    { "path": "openspec/changes/replay-viewer-web/design.md", "sha256": "23cab7d7f6b7ef8882be16415839f0419f997d57c7e9dcbcf1a3b5cd46595d34" },
+    { "path": "openspec/changes/replay-viewer-web/tasks.md", "sha256": "26699236bf10b45f35e63cf7a8f64d798b03ca2a169ce072d0283b6cf0d7853a" },
+    { "path": "openspec/changes/replay-viewer-web/specs/replay-engine/spec.md", "sha256": "d392bc97fc610161883277bbcde734f35ac130e561be763e1b109639ebe153f0" },
+    { "path": "openspec/changes/replay-viewer-web/specs/replay-viewer-backend/spec.md", "sha256": "5c5e61e53f24e7f10a459adac0d1313aed725dccfa5438b596e7ab1e670cbc8d" },
+    { "path": "openspec/changes/replay-viewer-web/specs/replay-viewer-ui/spec.md", "sha256": "2580cc4f4a1cdd0412994cfd673d1637cda938816718431cd53ec70d3ff379e4" }
+  ]
+}
