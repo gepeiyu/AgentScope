@@ -20,14 +20,22 @@
 - Task 2: type definitions — DONE (commit 3d7c95a, 31/31 tests passing, tsc exit 0)
 - Task 3: tool mapping table — DONE (commit 089a146, 53/53 tests passing, tsc exit 0)
 - Task 4: state store (NDJSON) — DONE (commit db1c2b9, 53/53 tests passing, tsc exit 0)
-- Task 5: transcript parser — PENDING
-- Task 6: normalizer — PENDING
-- Task 7: emitter — PENDING (note: fix import path)
-- Task 8: hook entry — PENDING
-- Task 9: integration test — PENDING
-- Task 10: config and docs — PENDING
-- Task 11: final validation — PENDING
+- Task 5: transcript parser — DONE (commit a0b6511, 63/63 tests)
+- Task 6: normalizer — DONE (commit 7ac73c0, 75/75 tests)
+- Task 7: emitter — DONE (commit a70f73d, 78/78 tests; import path fixed)
+- Task 8: hook entry — DONE (commit 2716e1b, 82/82 tests; fixed emitter transcript_path leak + test isolation)
+- Task 9: integration test — DONE (commit 11bcb52, 83/83 tests; found+fixed llm_call payload messages_count)
+- Task 10: config and docs — DONE (commit 52c1bc5, 83/83 tests)
+- Task 11: final validation — DONE (commit c331cd8, openspec validate PASS, tsc exit 0)
 
-## Review findings (Minor, deferred to final review)
+## Final whole-branch review (opus)
 
-(none yet)
+Verdict: **Ready to merge: Yes**
+- Critical: 0
+- Important: 0
+- Minor: 3 (deferred — not blocking merge)
+  1. `normalizer.ts:158` — `messages_count` per llm_call uses total count, not per-call. Acceptable for v0.1.
+  2. `normalizer.ts:23-34` — `computeDiff` is naive line-by-line, not true unified diff. Acceptable for v0.1.
+  3. hook-entry integration test ~18s due to subprocess spawn. Acceptable tradeoff.
+
+All 11 tasks complete. 83/83 tests passing. tsc exit 0. openspec validate PASS.
