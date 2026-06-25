@@ -2189,7 +2189,7 @@ git commit -m "feat(storage): implement getEventSubtree with recursive CTE"
 
 ---
 
-### Task 11：Query API — getSessionTokenSummary
+### Task 11：Query API — getSessionTokenSummary ✅
 
 **文件**：
 - 修改：`src/storage/sqlite/query.ts`（实现 getSessionTokenSummary）
