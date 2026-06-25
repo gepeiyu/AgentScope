@@ -1,0 +1,7 @@
+{
+  "phase": "post",
+  "tool_name": "Read",
+  "exit_code": 0,
+  "session_id": "test-session-123",
+  "timestamp": "2024-01-01T00:00:02.000Z"
+}

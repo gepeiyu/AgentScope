@@ -1,0 +1,9 @@
+{
+  "phase": "pre",
+  "tool_name": "Read",
+  "tool_input": {
+    "file_path": "/test/package.json"
+  },
+  "session_id": "test-session-123",
+  "timestamp": "2024-01-01T00:00:01.000Z"
+}

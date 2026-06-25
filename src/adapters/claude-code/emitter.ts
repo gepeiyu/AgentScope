@@ -34,14 +34,26 @@ function getDefaultOutputPath(sessionId: string): string {
 
 /**
  * 组装 agent-replay.json 文档
+ *
+ * 仅复制 schema 允许的 session 字段，剥离 transcript_path 等内部状态。
  */
 export function assembleDocument(
   session: SessionState,
   events: NormalizedEvent[]
 ): AgentReplayDocument {
+  const sessionOut: SessionState = {
+    id: session.id,
+    agent: session.agent,
+    agent_version: session.agent_version,
+    model: session.model,
+    started_at: session.started_at
+  };
+  if (session.ended_at !== undefined) sessionOut.ended_at = session.ended_at;
+  if (session.goal !== undefined) sessionOut.goal = session.goal;
+
   return {
     schema_version: SCHEMA_VERSION,
-    session,
+    session: sessionOut,
     events,
     actions: undefined, // v0.1 暂不实现
     decisions: undefined // v0.1 暂不实现
