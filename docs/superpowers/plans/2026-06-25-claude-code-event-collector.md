@@ -651,7 +651,7 @@ test/
 - 消费：`types.ts` 中的 `TranscriptParseResult`
 - 产出：`parseTranscript()`, `extractGoal()` 函数
 
-- [ ] **步骤 1：创建测试 fixtures**
+- [x] **步骤 1：创建测试 fixtures**
   ```json
   // test/fixtures/transcript-full.json
   {
@@ -710,7 +710,7 @@ test/
   }
   ```
 
-- [ ] **步骤 2：编写 transcript parser 测试**
+- [x] **步骤 2：编写 transcript parser 测试**
   ```typescript
   import { describe, it } from 'node:test';
   import assert from 'node:assert';
@@ -811,13 +811,13 @@ test/
   });
   ```
 
-- [ ] **步骤 3：运行测试确认失败**
+- [x] **步骤 3：运行测试确认失败**
   ```bash
   npm run test:claude-code -- test/transcript-parser.test.ts
   ```
   预期：失败
 
-- [ ] **步骤 4：实现 transcript parser**
+- [x] **步骤 4：实现 transcript parser**
   ```typescript
   // src/adapters/claude-code/transcript-parser.ts
 
@@ -916,13 +916,13 @@ test/
   }
   ```
 
-- [ ] **步骤 5：运行测试确认通过**
+- [x] **步骤 5：运行测试确认通过**
   ```bash
   npm run test:claude-code -- test/transcript-parser.test.ts
   ```
   预期：通过
 
-- [ ] **步骤 6：提交**
+- [x] **步骤 6：提交**
   ```bash
   git add src/adapters/claude-code/transcript-parser.ts test/transcript-parser.test.ts test/fixtures/transcript-*.json
   git commit -m "feat: implement transcript parser"
